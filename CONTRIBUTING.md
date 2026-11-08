@@ -24,7 +24,7 @@ git commit -m "docs: review day-type evidence"
 git push -u origin member-b/daytype-review
 ```
 
-在 GitHub 开 Pull request 到 main，写明测试/核查并请另一位组员 review。上面 member-b 只是示例；分支建议 A: member-a/integration，B: member-b/data-daytypes，C: member-c/regression，D: member-d/classification，你（E/A）: member-e/drift-adaptation 或 member-a/report-integration；F: member-f/methodology-live-week。
+在 GitHub 开 Pull request 到 main，写明验证并请另一位组员 review。分支建议：A（你）`member-a/integration` 或 `member-a/drift-adaptation`；B `member-b/data-daytypes`；C `member-c/regression`；D `member-d/classification`；新 E `member-e/report-integration`。
 
 ## 修改边界
 
@@ -48,4 +48,4 @@ git push -u origin member-b/daytype-review
 
 ## 最新角色说明
 
-五位实际成员是你（E，兼 A）及 B/C/D/F。A 专指你兼任的报告统筹，负责章节合并、格式与引用统一、重复内容问题检查；E 负责漂移适应。F 承担通用方法、实时周初稿及独立复现核查。报告作者须本人修订，不使用 AI 改写正文以追求检测分数。
+五人仍为 A（你）、B、C、D、E。你同时承担原 A 的技术整合/提交与原 E 的漂移适应；新的 E 负责报告汇总、结构衔接、术语/格式/引用统一、重复与来源问题检查。A/B/C/D 自己写并修订技术章节，E 组织整合，不另设 F。报告应符合真实原创与正确引用要求，不以规避 AI/查重检测为目标。
