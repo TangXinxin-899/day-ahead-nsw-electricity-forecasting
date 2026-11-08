@@ -1,0 +1,9 @@
+task,design,features,validation_metric
+reg,full,79,2.4308385119544513
+reg,without_weather,58,2.8710389325009804
+reg,without_neighbour_markets,55,2.4726747216339056
+reg,without_calendar,60,3.320888326860178
+clf,full,79,81.60516891087958
+clf,without_weather,58,80.95011720143941
+clf,without_neighbour_markets,55,81.45035442906207
+clf,without_calendar,60,81.16843364653865

@@ -1,0 +1,11 @@
+task,group,metric_loss,std,note
+reg,calendar,2.203962152447389,0.05728603451553858,Model residual component only; fixed demand anchor remains unchanged
+reg,weather,0.9413236676198858,0.00965413200120455,Model residual component only; fixed demand anchor remains unchanged
+reg,NSW demand,0.734787918494448,0.014779900203168638,Model residual component only; fixed demand anchor remains unchanged
+reg,NSW price,0.07336620061126868,0.02231620344235243,Model residual component only; fixed demand anchor remains unchanged
+reg,other states,0.2547425702618928,0.02679045333565244,Model residual component only; fixed demand anchor remains unchanged
+clf,calendar,2.2981466972078124,0.19174060042208468,Model residual component only; fixed demand anchor remains unchanged
+clf,weather,1.8521658088822097,0.09454939193059468,Model residual component only; fixed demand anchor remains unchanged
+clf,NSW demand,1.0602431313286331,0.08485984297562804,Model residual component only; fixed demand anchor remains unchanged
+clf,NSW price,9.602977556497194,0.617574252217702,Model residual component only; fixed demand anchor remains unchanged
+clf,other states,1.2419624506686564,0.18097864377941497,Model residual component only; fixed demand anchor remains unchanged

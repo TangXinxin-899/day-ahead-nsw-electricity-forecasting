@@ -1,0 +1,58 @@
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:181: IOError: sysctlbyname failed for 'hw.l1dcachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:181: IOError: sysctlbyname failed for 'hw.l2cachesize'. Detail: [errno 1] Operation not permitted
+/Users/runner/work/crossbow/crossbow/arrow/cpp/src/arrow/util/cpu_info.cc:181: IOError: sysctlbyname failed for 'hw.l3cachesize'. Detail: [errno 1] Operation not permitted
+{
+  "data_sha256": "c13711002906140eaf7cc67c1ce17a49facd359cf3d1a84722aaa3ccd647752c",
+  "python": "3.11.13",
+  "numpy": "2.4.6",
+  "pandas": "3.1.0",
+  "sklearn": "1.9.1",
+  "training": {
+    "reg": {
+      "first_day": "2010-01-15",
+      "last_day": "2026-10-31",
+      "rows": 294432
+    },
+    "clf": {
+      "first_day": "2010-01-15",
+      "last_day": "2026-10-31",
+      "rows": 294432
+    }
+  },
+  "config": {
+    "selected": {
+      "reg": "tree",
+      "clf": "tree"
+    },
+    "best": {
+      "reg_linear": {
+        "param": 1000,
+        "score": 2.964433568546405
+      },
+      "reg_tree": {
+        "param": 31,
+        "score": 2.4308385119544513
+      },
+      "clf_linear": {
+        "param": 1,
+        "score": 78.78203174435667
+      },
+      "clf_tree": {
+        "param": 31,
+        "score": 81.60516891087958
+      }
+    },
+    "threshold": 0.5,
+    "seed": 9417,
+    "final_strategy": {
+      "reg": "periodic_expanding",
+      "clf": "periodic_expanding"
+    },
+    "cluster_k": 2,
+    "pca_components": 5,
+    "pca_variance": 0.9624244665482549,
+    "input_threshold": 1.339701093224106,
+    "error_threshold": 3.3680717324965723
+  }
+}
+Created /Users/tangxinxin/Documents/ChatGPT/02-26t3/comp9417_work/submission.zip

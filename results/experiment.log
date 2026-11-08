@@ -1,0 +1,38 @@
+tune reg linear 10 2.9844
+tune reg linear 100 2.9787
+tune reg linear 1000 2.9644
+tune reg tree 15 2.5964
+tune reg tree 31 2.4308
+tune clf linear 0.01 78.7754
+tune clf linear 0.1 78.7292
+tune clf linear 1 78.782
+tune clf tree 15 81.1716
+tune clf tree 31 81.6052
+retrain periodic_expanding 2016-01-01
+retrain periodic_expanding 2018-01-01
+retrain periodic_expanding 2020-01-01
+retrain periodic_expanding 2022-01-01
+retrain periodic_expanding 2024-01-01
+retrain periodic_expanding 2026-01-01
+retrain periodic_sliding 2016-01-01
+retrain periodic_sliding 2018-01-01
+retrain periodic_sliding 2020-01-01
+retrain periodic_sliding 2022-01-01
+retrain periodic_sliding 2024-01-01
+retrain periodic_sliding 2026-01-01
+retrain triggered_sliding 2017-01-03
+retrain triggered_sliding 2018-10-02
+retrain triggered_sliding 2020-06-09
+retrain triggered_sliding 2021-12-01
+retrain triggered_sliding 2023-05-25
+retrain triggered_sliding 2024-11-15
+             model     MAPE        MAE       Acc    BalAcc
+     frozen_linear 5.110967 381.509984 72.074078 69.747012
+       frozen_tree 4.058852 302.821206 75.738470 73.765340
+        baseline_1 6.150099 470.638332 73.810350 73.420580
+        baseline_7 7.421734 569.734912 70.806822 70.416729
+periodic_expanding 3.410410 255.641425 78.586303 77.677595
+  periodic_sliding 3.431829 258.095254 77.825659 76.864217
+ triggered_sliding 3.408633 256.629348 78.488933 77.508105
+   frozen_selected 4.058852 302.821206 75.738470 73.765340
+FINAL {'reg': 'periodic_expanding', 'clf': 'periodic_expanding'} elapsed 146.82057905197144

@@ -1,0 +1,10 @@
+{
+  "causal_feature_parity": "PASS",
+  "future_market_invariance": "PASS",
+  "day_boundary": "PASS",
+  "official_output_validation": "PASS",
+  "deterministic_no_mutation": "PASS",
+  "retraining_budget_timing": "PASS",
+  "predict_seconds": 0.04558633407577872,
+  "artifact_bytes": 1096607
+}

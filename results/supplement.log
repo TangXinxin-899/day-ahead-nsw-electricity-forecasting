@@ -1,0 +1,9 @@
+task                    design  features  validation_metric
+ reg                      full        79           2.430839
+ reg           without_weather        58           2.871039
+ reg without_neighbour_markets        55           2.472675
+ reg          without_calendar        60           3.320888
+ clf                      full        79          81.605169
+ clf           without_weather        58          80.950117
+ clf without_neighbour_markets        55          81.450354
+ clf          without_calendar        60          81.168434

@@ -1,0 +1,3 @@
+task,strategy,metric,n_weeks,median,empirical_2_5,empirical_97_5,interpretation
+reg,periodic_expanding,MAPE,96,4.171444895123791,2.3346117440827214,8.139304425919558,"Historical weekly outcome range, not calibrated future coverage"
+clf,periodic_expanding,BalAcc,96,80.67593028732925,66.39609725851753,93.00252770937051,"Historical weekly outcome range, not calibrated future coverage"

@@ -1,0 +1,9 @@
+task,strategy,development_metric
+reg,frozen_selected,3.7245746021541812
+reg,periodic_expanding,3.216298434633037
+reg,periodic_sliding,3.258926075000794
+reg,triggered_sliding,3.245083213841973
+clf,frozen_selected,73.51192122539739
+clf,periodic_expanding,76.92349555462287
+clf,periodic_sliding,75.7835462937788
+clf,triggered_sliding,76.50342743230858
