@@ -24,7 +24,7 @@ git commit -m "docs: review day-type evidence"
 git push -u origin member-b/daytype-review
 ```
 
-在 GitHub 开 Pull request 到 main，写明测试/核查并请另一位组员 review。上面 member-b 只是示例；分支建议 A: member-a/integration，B: member-b/data-daytypes，C: member-c/regression，D: member-d/classification，E: member-e/drift-adaptation。
+在 GitHub 开 Pull request 到 main，写明测试/核查并请另一位组员 review。上面 member-b 只是示例；分支建议 A: member-a/integration，B: member-b/data-daytypes，C: member-c/regression，D: member-d/classification，你（E/A）: member-e/drift-adaptation 或 member-a/report-integration；F: member-f/methodology-live-week。
 
 ## 修改边界
 
@@ -45,3 +45,7 @@ git push -u origin member-b/daytype-review
 模型包由 A 在完整项目根目录执行 `python analysis/package.py` 生成，再对实际 zip 跑 checker。完整源码 zip 可用 `git archive --format=zip -o code.zip HEAD`（包含仓库内源码、已有结果与说明，不含未跟踪 CSV）。两者都不放报告 PDF；报告单独导出上传。提交前用 `git status --short` 确认无遗漏，并记录提交 SHA。
 
 本仓库没有自动强制分支保护，review 作为组内协作约定执行；不能把它当 GitHub 已配置的保护规则。
+
+## 最新角色说明
+
+五位实际成员是你（E，兼 A）及 B/C/D/F。A 专指你兼任的报告统筹，负责章节合并、格式与引用统一、重复内容问题检查；E 负责漂移适应。F 承担通用方法、实时周初稿及独立复现核查。报告作者须本人修订，不使用 AI 改写正文以追求检测分数。
