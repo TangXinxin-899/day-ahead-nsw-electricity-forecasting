@@ -23,6 +23,8 @@ A 负责数据与日类型；B 负责回归；C 负责分类；D 负责技术整
 
 ## 从哪里开始
 
+- [English Learning Package](docs/english-learning-package/README.md): complete English work allocation, with D listed first.
+
 - `my_package/`：正式模型实现、训练脚本、配置、已拟合模型。
 - `analysis/`：选模、历史模拟、补充实验、图表、审计、打包。
 - `results/`：已有实测表、图、训练和 checker 日志。它们来自此前运行，并非本次上传时重新训练。
