@@ -4,10 +4,10 @@
 
 | 角色 | GitHub |
 |---|---|
-| A | [@TangXinxin-899](https://github.com/TangXinxin-899) |
-| B | [@lenovocarry](https://github.com/lenovocarry) |
-| C | [@gfreya0420-del](https://github.com/gfreya0420-del) |
-| D | [@MairthSwift](https://github.com/MairthSwift) |
+| D | [@TangXinxin-899](https://github.com/TangXinxin-899) |
+| A | [@lenovocarry](https://github.com/lenovocarry) |
+| B | [@gfreya0420-del](https://github.com/gfreya0420-del) |
+| C | [@MairthSwift](https://github.com/MairthSwift) |
 | E | [@520zhoubinbin](https://github.com/520zhoubinbin) |
 
 GitHub 账号仅用于协作识别，真实姓名与 zID 仍由成员自行填写。
@@ -19,7 +19,7 @@ GitHub 账号仅用于协作识别，真实姓名与 zID 仍由成员自行填�
 
 ## 当前人员安排
 
-A 负责技术整合、漂移检测、模型适应与最终提交；B 负责数据与日类型；C 负责回归；D 负责分类；E 负责报告整合、表达与格式统一、引用及重复内容检查。详见分工文档。
+D 负责技术整合、漂移检测、模型适应与最终提交；A 负责数据与日类型；B 负责回归；C 负责分类；E 负责报告整合、表达与格式统一、引用及重复内容检查。详见分工文档。
 
 ## 从哪里开始
 
@@ -59,7 +59,7 @@ Windows 激活命令见 README_KIT.md。原实验环境、完整重现步骤及�
 
 ## 修改后提交验证
 
-只改文档/注释无需重训。改模型、特征或训练配置，应先说明假设与验证时期，复现实验后记录结果，再由 A 统一重建：
+只改文档/注释无需重训。改模型、特征或训练配置，应先说明假设与验证时期，复现实验后记录结果，再由 D 统一重建：
 
 ```bash
 python analysis/package.py
