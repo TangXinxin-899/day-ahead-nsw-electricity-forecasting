@@ -1,5 +1,18 @@
 # COMP9417 26T3 — Group Project
 
+## 成员与 GitHub 账号
+
+| 角色 | GitHub |
+|---|---|
+| A（你） | [@TangXinxin-899](https://github.com/TangXinxin-899) |
+| B | [@lenovocarry](https://github.com/lenovocarry) |
+| C | [@gfreya0420-del](https://github.com/gfreya0420-del) |
+| D | [@MairthSwift](https://github.com/MairthSwift) |
+| E | [@520zhoubinbin](https://github.com/520zhoubinbin) |
+
+GitHub 账号仅用于协作识别，真实姓名与 zID 仍由成员自行填写。
+
+
 五人组私有协作仓库：NSW 电力需求与电价方向预测、分布漂移与模型适应。
 
 源码、拟合模型和历史结果已完成运行。本仓库保存该已有版本，以及后续分工、核查与协作资料。请先阅读 [五人完整分工](docs/五人完整分工.md)、[协作指南](CONTRIBUTING.md) 和 [任务清单](docs/任务清单.md)。
