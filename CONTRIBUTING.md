@@ -24,7 +24,7 @@ git commit -m "docs: review day-type evidence"
 git push -u origin member-b/daytype-review
 ```
 
-在 GitHub 开 Pull request 到 main，写明验证并请另一位组员 review。分支建议：A（你）`member-a/integration` 或 `member-a/drift-adaptation`；B `member-b/data-daytypes`；C `member-c/regression`；D `member-d/classification`；新 E `member-e/report-integration`。
+在 GitHub 开 Pull request 到 main，写明验证并请另一位组员 review。分支建议：A`member-a/integration` 或 `member-a/drift-adaptation`；B `member-b/data-daytypes`；C `member-c/regression`；D `member-d/classification`；E `member-e/report-integration`。
 
 ## 修改边界
 
@@ -46,6 +46,6 @@ git push -u origin member-b/daytype-review
 
 本仓库没有自动强制分支保护，review 作为组内协作约定执行；不能把它当 GitHub 已配置的保护规则。
 
-## 最新角色说明
+## 分工与协作
 
-五人仍为 A（你）、B、C、D、E。你同时承担原 A 的技术整合/提交与原 E 的漂移适应；新的 E 负责报告汇总、结构衔接、术语/格式/引用统一、重复与来源问题检查。A/B/C/D 自己写并修订技术章节，E 组织整合，不另设 F。报告应符合真实原创与正确引用要求，不以规避 AI/查重检测为目标。
+A 负责技术整合、漂移检测、模型适应与最终提交；B/C/D 分别负责数据日类型、回归和分类；E 负责报告汇总、结构衔接、术语/格式/引用统一、重复与来源检查。A/B/C/D 自行撰写并修订技术章节，E 组织整合。

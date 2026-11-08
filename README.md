@@ -4,7 +4,7 @@
 
 | 角色 | GitHub |
 |---|---|
-| A（你） | [@TangXinxin-899](https://github.com/TangXinxin-899) |
+| A | [@TangXinxin-899](https://github.com/TangXinxin-899) |
 | B | [@lenovocarry](https://github.com/lenovocarry) |
 | C | [@gfreya0420-del](https://github.com/gfreya0420-del) |
 | D | [@MairthSwift](https://github.com/MairthSwift) |
@@ -19,7 +19,7 @@ GitHub 账号仅用于协作识别，真实姓名与 zID 仍由成员自行填�
 
 ## 当前人员安排
 
-你是 A，同时承担原 A 的技术整合/最终提交和原 E 的漂移检测/模型适应；B/C/D 分别负责数据日类型、回归、分类。新的 E 是另一位组员，负责报告章节与结构整合、统一表达/格式/引用、重复与来源检查，协调成员自主修订。不另设 F，共五人。全文细节见分工文档。
+A 负责技术整合、漂移检测、模型适应与最终提交；B 负责数据与日类型；C 负责回归；D 负责分类；E 负责报告整合、表达与格式统一、引用及重复内容检查。详见分工文档。
 
 ## 从哪里开始
 
