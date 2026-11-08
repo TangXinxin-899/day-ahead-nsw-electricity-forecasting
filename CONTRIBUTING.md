@@ -33,7 +33,7 @@ git push -u origin member-a/daytype-review
 - 不随意改 0.5 阈值、特征列顺序、时间划分、重训预算、种子。
 - `analysis/experiment.py` 是多人共享大文件，先沟通修改区段；优先小 PR，避免整文件格式化。
 - 不用 git add . 盲加全部产物；不要提交 CSV、环境、缓存、重复 zip、密钥。已有结果可读，重新生成时记录为什么变化。
-- 修改模型/配置后必须同步验证和产物，D 统一最终打包；没有新模型时不要仅改 manifest 声称已训练。
+- 修改模型/配置后必须同步验证和产物，D 在 B 辅助下统一最终打包与运行检查；没有新模型时不要仅改 manifest 声称已训练。
 - 正文由小组自己写，AI 学习文档不是待复制的报告。引用自己核查，记录真实贡献。
 
 ## PR 最少核查
@@ -42,7 +42,7 @@ git push -u origin member-a/daytype-review
 
 ## 打包
 
-模型包由 D 在完整项目根目录执行 `python analysis/package.py` 生成，再对实际 zip 跑 checker。完整源码 zip 可用 `git archive --format=zip -o code.zip HEAD`（包含仓库内源码、已有结果与说明，不含未跟踪 CSV）。两者都不放报告 PDF；报告单独导出上传。提交前用 `git status --short` 确认无遗漏，并记录提交 SHA。
+模型包由 D 负责、B 辅助，在完整项目根目录执行 `python analysis/package.py` 生成，再对实际 zip 跑 checker。完整源码 zip 可用 `git archive --format=zip -o code.zip HEAD`（包含仓库内源码、已有结果与说明，不含未跟踪 CSV）。两者都不放报告 PDF；报告单独导出上传。提交前用 `git status --short` 确认无遗漏，并记录提交 SHA。
 
 本仓库没有自动强制分支保护，review 作为组内协作约定执行；不能把它当 GitHub 已配置的保护规则。
 
