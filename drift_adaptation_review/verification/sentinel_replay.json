@@ -1,0 +1,8 @@
+{
+  "error_threshold_replayed": 3.3680717324965723,
+  "error_threshold_recorded": 3.3680717324965723,
+  "threshold_absolute_diff": 0.0,
+  "max_error_stat_abs_diff": 0.0,
+  "alarm_mismatches": 0,
+  "note": "Two sentinel fits only; no adaptation retraining or hyperparameter search rerun."
+}
