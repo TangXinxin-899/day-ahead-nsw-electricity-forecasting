@@ -1,13 +1,13 @@
 """Scientific figures from checked local tables and the original monthly evidence."""
-import os
-os.environ['MPLCONFIGDIR']='/private/tmp/comp9417-d-review-mpl'
+import os,tempfile
+os.environ.setdefault('MPLCONFIGDIR',os.path.join(tempfile.gettempdir(),'comp9417-d-review-mpl'))
 from pathlib import Path
 import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
-O=Path(__file__).resolve().parents[1];R=Path('/Users/tangxinxin/Documents/ChatGPT/02-26t3/comp9417-group-project/results')
+O=Path(__file__).resolve().parents[1];R=O.parent/'results'
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'figure.dpi':160})
 colors={'frozen_selected':'#64748b','periodic_expanding':'#2563eb','periodic_sliding':'#d97706','triggered_sliding':'#059669'}
 labels={'frozen_selected':'Frozen selected','periodic_expanding':'Periodic expanding','periodic_sliding':'Periodic 3-year sliding','triggered_sliding':'Triggered 3-year sliding'}

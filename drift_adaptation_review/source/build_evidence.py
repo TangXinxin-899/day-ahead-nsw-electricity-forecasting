@@ -1,11 +1,11 @@
 """Read-only analysis of existing results; outputs only to this local review folder."""
 from pathlib import Path
-import json,hashlib,sys,platform
+import json,hashlib,sys,platform,os
 import numpy as np
 import pandas as pd
-ROOT=Path('/Users/tangxinxin/Documents/ChatGPT/02-26t3/comp9417-group-project')
+ROOT=Path(__file__).resolve().parents[2]
 R=ROOT/'results';O=Path(__file__).resolve().parents[1];T=O/'tables';V=O/'verification'
-DATA=Path('/Users/tangxinxin/研究生-本地/1-1专业课/26-T3-9417/group project/chatGPT/版本1-comp9417_project_kit/data/nem_weather_halfhourly_2010_2026.csv')
+DATA=Path(os.environ.get('COMP9417_DATA',ROOT/'data/nem_weather_halfhourly_2010_2026.csv'))
 checks={}
 def save(df,name):df.to_csv(T/(name+'.csv'),index=False)
 def md(df):
@@ -125,9 +125,10 @@ for period in perf.period.unique():
  for name in strategies[1:]:
   a=q.loc[name];gains.append({'period':period,'strategy':name,'MAPE_reduction_pp':base.MAPE-a.MAPE,'MAPE_relative_reduction_pct':100*(1-a.MAPE/base.MAPE),'MAE_reduction_MW':base.MAE-a.MAE,'BalAcc_gain_pp':a.BalAcc-base.BalAcc})
 gain=pd.DataFrame(gains);save(gain,'improvements_vs_frozen')
-# 所有输出可追踪到只读输入的哈希；本轮不改仓库、不提交。
+# 所有输出可追踪到只读输入的哈希；路径记为相对仓库根目录。
+def rel(f):return f.relative_to(ROOT).as_posix() if f.is_relative_to(ROOT) else f.name
 paths=[ROOT/'analysis/experiment.py',ROOT/'analysis/plots.py',ROOT/'my_package/model.py',ROOT/'my_package/artifacts/manifest.json']+list(R.glob('*.csv'))+[R/'selection.json',R/'selected_predictions.csv.gz',DATA]
-manifest={'local_only':True,'source_repository':str(ROOT),'source_data':str(DATA),'analysis_python':platform.python_version(),'numpy':np.__version__,'pandas':pd.__version__,'files':{str(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in paths}}
+manifest={'source_repository':'.','source_data':rel(DATA),'analysis_python':platform.python_version(),'numpy':np.__version__,'pandas':pd.__version__,'files':{rel(f):hashlib.sha256(f.read_bytes()).hexdigest() for f in paths}}
 (V/'source_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
 checks={k:bool(v) for k,v in checks.items()};(V/'checks.json').write_text(json.dumps(checks,indent=2));assert all(checks.values()),checks
 # compact data for narrative file generation and plotting in a separate process

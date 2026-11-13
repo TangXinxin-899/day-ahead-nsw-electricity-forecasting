@@ -7,9 +7,9 @@ import sys,json
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingRegressor
-ROOT=Path('/Users/tangxinxin/Documents/ChatGPT/02-26t3/comp9417-group-project')
+ROOT=Path(__file__).resolve().parents[2]
 OUT=Path(__file__).resolve().parents[1]
-DATA=Path('/Users/tangxinxin/研究生-本地/1-1专业课/26-T3-9417/group project/chatGPT/版本1-comp9417_project_kit/data/nem_weather_halfhourly_2010_2026.csv')
+DATA=Path(os.environ.get('COMP9417_DATA',ROOT/'data/nem_weather_halfhourly_2010_2026.csv'))
 sys.path.insert(0,str(ROOT/'my_package'))
 from model import features,demand_anchor
 cfg=json.loads((ROOT/'results/selection.json').read_text())

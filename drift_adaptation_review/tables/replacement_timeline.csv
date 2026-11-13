@@ -1,13 +1,13 @@
 strategy,task,effective_day,training_last_day,n_train,trigger_observed_day,replacement_number,training_first_day,window_rule,input_stat_previous_close,input_alarm_previous_close,error_stat_previous_close,error_alarm_previous_close,days_since_previous_trigger_alarm,tasks
-periodic_expanding,reg,2016-01-01,2015-12-31,104496,2015-12-31,1,2010-01-15,all_past_valid_rows,0.9254478146394448,False,3.47615702002947,True,,reg_and_clf
+periodic_expanding,reg,2016-01-01,2015-12-31,104496,2015-12-31,1,2010-01-15,all_past_valid_rows,0.9254478146394448,False,3.4761570200294694,True,,reg_and_clf
 periodic_expanding,reg,2018-01-01,2017-12-31,139584,2017-12-31,2,2010-01-15,all_past_valid_rows,1.3619247558640428,True,4.673451303960313,True,,reg_and_clf
-periodic_expanding,reg,2020-01-01,2019-12-31,174624,2019-12-31,3,2010-01-15,all_past_valid_rows,0.9339547742605304,False,4.296207890171639,True,,reg_and_clf
+periodic_expanding,reg,2020-01-01,2019-12-31,174624,2019-12-31,3,2010-01-15,all_past_valid_rows,0.9339547742605303,False,4.296207890171639,True,,reg_and_clf
 periodic_expanding,reg,2022-01-01,2021-12-31,209712,2021-12-31,4,2010-01-15,all_past_valid_rows,1.263158537160076,False,5.098074860800173,True,,reg_and_clf
 periodic_expanding,reg,2024-01-01,2023-12-31,244752,2023-12-31,5,2010-01-15,all_past_valid_rows,1.4643615552243523,True,7.660693461781925,True,,reg_and_clf
 periodic_expanding,reg,2026-01-01,2025-12-31,279840,2025-12-31,6,2010-01-15,all_past_valid_rows,1.6668948758940931,True,10.105392760795544,True,,reg_and_clf
-periodic_sliding,reg,2016-01-01,2015-12-31,52560,2015-12-31,1,2013-01-01,previous_three_years,0.9254478146394448,False,3.47615702002947,True,,reg_and_clf
+periodic_sliding,reg,2016-01-01,2015-12-31,52560,2015-12-31,1,2013-01-01,previous_three_years,0.9254478146394448,False,3.4761570200294694,True,,reg_and_clf
 periodic_sliding,reg,2018-01-01,2017-12-31,52608,2017-12-31,2,2015-01-01,previous_three_years,1.3619247558640428,True,4.673451303960313,True,,reg_and_clf
-periodic_sliding,reg,2020-01-01,2019-12-31,52560,2019-12-31,3,2017-01-01,previous_three_years,0.9339547742605304,False,4.296207890171639,True,,reg_and_clf
+periodic_sliding,reg,2020-01-01,2019-12-31,52560,2019-12-31,3,2017-01-01,previous_three_years,0.9339547742605303,False,4.296207890171639,True,,reg_and_clf
 periodic_sliding,reg,2022-01-01,2021-12-31,52608,2021-12-31,4,2019-01-01,previous_three_years,1.263158537160076,False,5.098074860800173,True,,reg_and_clf
 periodic_sliding,reg,2024-01-01,2023-12-31,52560,2023-12-31,5,2021-01-01,previous_three_years,1.4643615552243523,True,7.660693461781925,True,,reg_and_clf
 periodic_sliding,reg,2026-01-01,2025-12-31,52608,2025-12-31,6,2023-01-01,previous_three_years,1.6668948758940931,True,10.105392760795544,True,,reg_and_clf
@@ -15,5 +15,5 @@ triggered_sliding,reg,2017-01-03,2017-01-02,52608,2017-01-02,1,2014-01-03,previo
 triggered_sliding,reg,2018-10-02,2018-10-01,52608,2018-10-01,2,2015-10-02,previous_three_years,1.9160860373563888,True,3.389225983195353,True,637.0,reg_and_clf
 triggered_sliding,reg,2020-06-09,2020-06-08,52608,2020-06-08,3,2017-06-09,previous_three_years,1.0820926616650146,False,3.4192568942118413,True,616.0,reg_and_clf
 triggered_sliding,reg,2021-12-01,2021-11-30,52608,2021-11-30,4,2018-12-01,previous_three_years,1.3402079488812706,True,4.071342199427667,True,540.0,reg_and_clf
-triggered_sliding,reg,2023-05-25,2023-05-24,52560,2023-05-24,5,2020-05-25,previous_three_years,4.4784977124711745,True,3.68436773923212,True,540.0,reg_and_clf
+triggered_sliding,reg,2023-05-25,2023-05-24,52560,2023-05-24,5,2020-05-25,previous_three_years,4.4784977124711745,True,3.6843677392321204,True,540.0,reg_and_clf
 triggered_sliding,reg,2024-11-15,2024-11-14,52608,2024-11-14,6,2021-11-15,previous_three_years,2.464621238598901,True,6.939663906269844,True,540.0,reg_and_clf
