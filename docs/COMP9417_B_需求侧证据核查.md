@@ -28,6 +28,15 @@
 - 冻结树两种区间的月度宽度中位数为 0.385 与 1.300 个百分点，逐月宽度比的中位数为 3.25 倍。冻结 Ridge 对应为 0.426、1.458 和 3.28 倍。两个冻结模型的 142 个月中，整日区间均更宽。区间依赖月内稳定性，整日抽样仍可能遗漏热浪等跨天依赖。两个月的区间重叠情况不能替代对月间差值的正式检验。
 - 图件核查入口为 `01_frozen_monthly.png`、`03_interval_widths.png`、`07_forecast_example.png`、`09_monthly_both_intervals.png`，位于 `results/figures/`。示例窗口用于解释个案，长期退化以月度和年度结果为依据。
 
+### 2025 年 1 月抽查：冻结树模型
+
+| 样本 | MAPE (%) | MAE (MW) | 半小时独立法 95% 区间 | 整日 bootstrap 95% 区间 |
+|---|---:|---:|---:|---:|
+| 31 个完整市场日，1,488 个半小时 | 6.634 | 461.08 | 6.285%–6.983% | 5.815%–7.474% |
+
+- 两个区间宽度分别为 0.697 和 1.659 个百分点，按未舍入端点计算约为 2.38 倍。点估计共用同一批误差。整日法每轮有放回抽取 31 个完整日，保留同一天内误差的关联。连续高温等跨日依赖仍需在解释中考虑。
+- 核对入口：[月度指标](../results/monthly_metrics_ci.csv) 中 `model=frozen_tree`、`month=2025-01`。使用 [图 01](../results/figures/01_frozen_monthly.png) 对照长期趋势和基线，使用 [图 09](../results/figures/09_monthly_both_intervals.png) 对照两种区间。[绘图代码](../analysis/plots.py) 中图 09 使用 `frozen_selected`，需求侧对应同一冻结树；图 01 的阴影仅表示整日 bootstrap 区间。
+
 ## 消融与成组置换
 
 | 实验 | 相对完整树模型的 2014 MAPE 变化（百分点） |
@@ -66,3 +75,9 @@
 - 原始 CSV 的 SHA-256 与 `results/metadata.json` 及最终模型 manifest 一致。`training_config.json`、`selection.json` 和 manifest 配置一致。manifest 记录需求最终训练区间 2010-01-15 至 2026-10-31、294,432 行。实验 metadata 记录 Python 3.12.11，最终模型 manifest 则记录 3.11.13。引用运行环境时分清两者。
 - 本地仓库有 `models.pkl` 和旧 `audit.json`、`submission_check.log`，但没有实际上传的 `submission.zip`。旧日志记录最后 14 天全通过，属于此前运行，且这些日期在最终训练区间内。当前核查使用 Python 3.12 数据分析环境，未执行模型加载、重新训练、最终 ZIP checker 或 Linux 沙箱测试。请 D 提供最终 ZIP，届时核对 SHA-256，使用课程规定的 Python 3.11 与依赖，在相应环境重跑检查。
 - 交接给 E 时附各表来源与图号。请 C 抽查一个需求月份，请 D 复核锚点、窗口与现场周候选。报告正文由组员根据自己复核的证据撰写。
+
+| 交接对象 | 可直接核对的证据 | 待确认事项 |
+|---|---|---|
+| E（报告整合） | [2014 模型](../results/validation_all_metrics.csv)与[两条基线](../results/validation_baselines.csv)、[年度退化](../results/yearly_metrics.csv)、[图 09](../results/figures/09_monthly_both_intervals.png)、[消融表](../results/validation_ablation.csv) | 确认最终图号与可用篇幅，B 自写回归与区间段落 |
+| D（技术复核） | [重训练日志](../results/retraining_log.csv)、[历史周汇总](../results/live_week_analogues.csv)、上文现场周候选的季节类比 | 小组确认现场周预估，提供实际提交 ZIP |
+| C（交叉复核） | [2025 年 1 月指标所在 CSV](../results/monthly_metrics_ci.csv)、[两类区间实现](../analysis/experiment.py) | 抽查区间宽度，统一百分比与百分点的写法 |
