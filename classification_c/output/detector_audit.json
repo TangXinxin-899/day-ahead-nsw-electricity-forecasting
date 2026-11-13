@@ -1,0 +1,22 @@
+{
+  "input_threshold": 1.3397010932241062,
+  "demand_error_threshold": 3.3680717324965723,
+  "recorded_effective_dates": [
+    "2017-01-03",
+    "2018-10-02",
+    "2020-06-09",
+    "2021-12-01",
+    "2023-05-25",
+    "2024-11-15"
+  ],
+  "replayed_effective_dates": [
+    "2017-01-03",
+    "2018-10-02",
+    "2020-06-09",
+    "2021-12-01",
+    "2023-05-25",
+    "2024-11-15"
+  ],
+  "exact_schedule_match": true,
+  "existing_strategy_uses_recorded_dates": true
+}

@@ -1,0 +1,12 @@
+test_batched_labels_and_baselines_against_harness (__main__.ClassificationContract.test_batched_labels_and_baselines_against_harness) ... ok
+test_future_market_changes_cannot_change_features (__main__.ClassificationContract.test_future_market_changes_cannot_change_features) ... ok
+test_monthly_batch_matches_separate_market_days (__main__.ClassificationContract.test_monthly_batch_matches_separate_market_days) ... ok
+test_rebuild_accepts_equivalent_source_and_rejects_changed_features (__main__.ClassificationContract.test_rebuild_accepts_equivalent_source_and_rejects_changed_features) ... ok
+test_single_class_metric_and_day_bootstrap (__main__.ClassificationContract.test_single_class_metric_and_day_bootstrap) ... ok
+test_strict_threshold_and_midnight (__main__.ClassificationContract.test_strict_threshold_and_midnight) ... ok
+test_trigger_next_day_cooldown_and_budget (__main__.ClassificationContract.test_trigger_next_day_cooldown_and_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 3.559s
+
+OK

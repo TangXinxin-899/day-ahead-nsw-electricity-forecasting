@@ -1,0 +1,13 @@
+{
+  "platform": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.18",
+  "feature_source": "snapshot:35002161bb2660f8132b6d3ba45b154bdba984ff",
+  "days": 14,
+  "max_init_seconds": 0.04196169998613186,
+  "max_prediction_seconds": 0.04096000001300126,
+  "artifact_bytes": 161819,
+  "ending_process_rss_bytes": 249327616,
+  "windows_peak_working_set_bytes": 298962944,
+  "predictions_sha256": "772b613f99f88b727c05a985712e22b932c7549b44256813ca1f3473615af47f",
+  "same_predictions_as_reference": true
+}

@@ -1,0 +1,7 @@
+{
+  "n": 95,
+  "median": 81.09267734553775,
+  "empirical_2_5": 66.74971807616467,
+  "empirical_97_5": 93.30651263629986,
+  "interpretation": "Historical weeks only, not a calibrated prediction interval."
+}

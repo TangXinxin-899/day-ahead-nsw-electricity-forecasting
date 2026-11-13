@@ -1,0 +1,51 @@
+{
+  "provenance": {
+    "csv_sha256": "c13711002906140eaf7cc67c1ce17a49facd359cf3d1a84722aaa3ccd647752c",
+    "feature_sha256": "612f44dd9ac9a1da42cc441646edfbf13c6c34f13f9e9835b2f535acaddceb80",
+    "experiment_sha256": "54d6656c9254dca12f557eaf2044b4654bc994e6ebaabb1528d2b0d164668824",
+    "python": "3.11.18",
+    "versions": {
+      "numpy": "2.4.6",
+      "pandas": "3.1.0",
+      "scipy": "1.17.1",
+      "sklearn": "1.9.1",
+      "joblib": "1.6.0",
+      "lightgbm": "4.7.0"
+    }
+  },
+  "models": {
+    "logistic": {
+      "family": "logistic",
+      "params": {
+        "C": 1.0,
+        "scale": true,
+        "max_iter": 400
+      },
+      "group": "without_calendar",
+      "threshold": 0.475
+    },
+    "hist": {
+      "family": "hist",
+      "params": {
+        "learning_rate": 0.08,
+        "max_iter": 120,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "l2_regularization": 10.0
+      },
+      "group": "full",
+      "threshold": 0.55
+    },
+    "lightgbm": {
+      "family": "lightgbm",
+      "params": {
+        "reg_alpha": 0.5,
+        "reg_lambda": 5.0
+      },
+      "group": "full",
+      "threshold": 0.5
+    }
+  },
+  "selected_family": "lightgbm",
+  "selection_rule": "2014 BalAcc, closest threshold to 0.5, then Acc"
+}
