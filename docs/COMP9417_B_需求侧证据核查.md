@@ -81,3 +81,9 @@
 | E（报告整合） | [2014 模型](../results/validation_all_metrics.csv)与[两条基线](../results/validation_baselines.csv)、[年度退化](../results/yearly_metrics.csv)、[图 09](../results/figures/09_monthly_both_intervals.png)、[消融表](../results/validation_ablation.csv) | 确认最终图号与可用篇幅，B 自写回归与区间段落 |
 | D（技术复核） | [重训练日志](../results/retraining_log.csv)、[历史周汇总](../results/live_week_analogues.csv)、上文现场周候选的季节类比 | 小组确认现场周预估，提供实际提交 ZIP |
 | C（交叉复核） | [2025 年 1 月指标所在 CSV](../results/monthly_metrics_ci.csv)、[两类区间实现](../analysis/experiment.py) | 抽查区间宽度，统一百分比与百分点的写法 |
+
+### 对 C 的分类指标抽查
+
+- 标签定义核对：[官方 helper](../harness/dayahead.py) 与 [最终训练脚本](../my_package/train.py) 均比较目标半小时的 NSW 价格与前一个市场日的 NSW 均价，严格大于记为 1，相等为 0。
+- 抽查 2025 年 1 月定期扩展策略。按[已保存标签恢复的混淆计数](../drift_adaptation_review/tables/recovered_monthly_confusion_counts.csv)，正类 709 条、负类 779 条，TP = 578，TN = 671，故 FN = 131，FP = 108。用整月合并计数计算，Accuracy = (578 + 671) / 1,488 = 83.9382%，Balanced Accuracy = (578 / 709 + 671 / 779) / 2 = 83.8297%。均与[月度指标表](../results/monthly_metrics_ci.csv)一致。
+- 这项抽查复算的是汇总指标，依据仓库保存的标签和恢复的混淆计数。仓库另记载跨 pandas 版本重新生成标签时有一处不一致，详见[版本核对记录](../drift_adaptation_review/verification/label_runtime_comparison.json)。
