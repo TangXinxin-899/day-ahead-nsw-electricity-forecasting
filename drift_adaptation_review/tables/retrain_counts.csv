@@ -1,7 +1,0 @@
-strategy,task,retrain_count
-periodic_expanding,clf,6
-periodic_expanding,reg,6
-periodic_sliding,clf,6
-periodic_sliding,reg,6
-triggered_sliding,clf,6
-triggered_sliding,reg,6
