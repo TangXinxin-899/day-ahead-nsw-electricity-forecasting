@@ -1,0 +1,25 @@
+{
+  "matched_archive_rows": {
+    "model_comparison_2014": 5,
+    "historical_monthly": 1136,
+    "historical_yearly": 96,
+    "historical_overall": 24,
+    "monthly_accuracy_ci": 1136,
+    "strategy_periods": 24,
+    "strategy_monthly": 1136,
+    "strategy_yearly": 96,
+    "strategy_monthly_accuracy_ci": 1136,
+    "model_comparison_2014_predictions": 17520,
+    "historical_predictions": 207456,
+    "strategy_predictions": 207456
+  },
+  "retrain_counts": {
+    "classification_triggered_sliding": 6,
+    "existing_triggered_sliding": 6,
+    "periodic_expanding": 6,
+    "periodic_sliding": 6,
+    "team_hist_periodic_expanding": 6
+  },
+  "official_monthly_yearly_metrics_recomputed": true,
+  "archived_training_source_hashes_match": true
+}
