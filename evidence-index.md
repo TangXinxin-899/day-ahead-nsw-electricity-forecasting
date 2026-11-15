@@ -13,7 +13,7 @@ Supporting evidence for [Report_A.md](Report_A.md). Values come from the reposit
 | Data Analysis and Figure 04: normalised daily shapes and clustering | [Day types and Figure 04](#day-types-and-figure-04) |
 | Data Analysis and Figure 08: distance, error and alarm overlap | [Distance, error, and Figure 08](#distance-error-and-figure-08) |
 
-## Data and classification target {#data-and-classification-target}
+## Data and classification target
 
 | Check | Evidence | Where to verify |
 |------------------------|------------------------|------------------------|
@@ -24,7 +24,7 @@ Supporting evidence for [Report_A.md](Report_A.md). Values come from the reposit
 | NSW spot price | Mean 76.17 AUD/MWh, median 53.11 AUD/MWh, min–max −587.71–17,500.00 AUD/MWh. Raw CSV count: 6,160 negative intervals (2.09%). | [Descriptive statistics](results/data_summary.csv) · [Annual statistics](results/annual_data_summary.csv) |
 | Positive class | For each target-day half-hour, compare its observed price with the arithmetic mean of all 48 prices on the preceding market day. Class 1 requires strict `>`. Equality is class 0. The model's `0.5` probability cutoff is a separate decision rule. | [Official target](harness/dayahead.py) · [Training configuration](my_package/training_config.json) |
 
-### Selected annual rows {#selected-annual-rows}
+### Selected annual rows
 
 | Market year | Mean NSW demand (MW) | Mean NSW spot price (AUD/MWh) | Negative-price share | Positive-class share |
 |---------------|--------------:|--------------:|--------------:|--------------:|
@@ -38,13 +38,13 @@ Supporting evidence for [Report_A.md](Report_A.md). Values come from the reposit
 
 Source [annual_data_summary.csv](results/annual_data_summary.csv). A like-for-like January–October check on the released CSV gives 2025 negative-price and positive-class shares of 11.11% and 46.35%, respectively. The two shares have different thresholds and can move independently.
 
-### Price and label checks {#price-and-label-checks}
+### Price and label checks
 
 - The committed annual table includes the first 48 intervals of 2010 as class 0 because the previous day's threshold is unavailable. Table share: 8,068 / 17,520 = 46.05%. Among intervals with an available threshold: 8,068 / 17,472 = 46.18%. Check the intended denominator before using this row. [Annual table code](analysis/supplement.py#L13)
 - Exact equality check, `2017-05-14 18:30` AEST: the observed price and the official preceding-day mean are both 85.04 AUD/MWh, so the harness assigns 0. The vectorised analysis produces 85.03999999999999 for that mean and assigns 1. Record which convention underlies any exact count. [Official target](harness/dayahead.py#L40) · [Vectorised target](analysis/experiment.py#L43)
 - Illustrative spike check on the original CSV: on 2 May 2024, the largest half-hour price was 5,278.95 AUD/MWh and the daily mean was 208.14 AUD/MWh. A sensitivity calculation replacing only that interval with the daily median of 83.53 would lower the following day's threshold by `(5,278.95 − 83.53) / 48` to 99.90 AUD/MWh. The 3 May positive count is 4 of 48 under the observed threshold and 39 of 48 in the sensitivity calculation. The observed data and training use the original prices.
 
-### Class share and classifier performance {#class-share-and-classifier-performance}
+### Class share and classifier performance
 
 The selected expanding-window classifier uses the same fit for both years below. That fit first predicts on 1 January 2020, and the following replacement takes effect on 1 January 2022. Read-only reaggregation uses the committed interval-level truths and predictions, grouped by the market date after subtracting 30 minutes from each timestamp. Class recall is the fraction correctly classified among observations of that true class. [Selected interval predictions](results/selected_predictions.csv.gz) · [Retraining dates](results/retraining_log.csv)
 
@@ -55,7 +55,7 @@ The selected expanding-window classifier uses the same fit for both years below.
 
 Interpretation check for C: if `p` is the true positive-class share and `R0`, `R1` are the two recalls, accuracy is `(1 − p) × R0 + p × R1` and balanced accuracy is `(R0 + R1) / 2`. The class mix can change accuracy through the weights. In this comparison both recalls also fall, so the measured change includes a change in within-class performance. [Official metric definitions](harness/dayahead.py)
 
-## Day types and Figure 04 {#day-types-and-figure-04}
+## Day types and Figure 04
 
 | Check | Evidence | Where to verify |
 |------------------------|------------------------|------------------------|
@@ -71,7 +71,7 @@ Interpretation check for C: if `p` is the true positive-class share and `R0`, `R
 - Right panel: share of complete market days assigned to each fixed cluster by year. The 2026 point covers January–October.
 - Refer to the 2010–2013 fixed reference in the caption. [Figure 04](results/figures/04_daytypes.png)
 
-## Distance, error, and Figure 08 {#distance-error-and-figure-08}
+## Distance, error, and Figure 08
 
 - An out-of-reference day has Euclidean distance to its nearest centre above the **99th percentile of the 2010–2013 training distances** (about 0.58594 in PCA space). Nearest-centre assignment is made for every day. In January–October 2026, all 304 days were assigned to Cluster 0 and 223 of 304 were out of reference. The same months in 2025 had 300 of 304 Cluster 0 days and 232 of 304 out of reference. [Daily assignments](results/daytypes.csv) · [Cutoff calculation](analysis/experiment.py#L169)
 - The within-cluster comparison also changes over time. In Cluster 0, frozen selected demand MAPE was 2.49% in 2015 (222 days) and 6.29% in 2025 (360 days). Cluster 1 had only five days in 2025 and zero in the 2026 partial year. Show the sample size when comparing clusters. [Errors by year and cluster](results/cluster_error.csv)
