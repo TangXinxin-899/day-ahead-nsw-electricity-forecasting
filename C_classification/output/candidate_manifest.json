@@ -1,5 +1,5 @@
 {
-  "path": "classification_candidate.joblib",
+  "path": "C_classificationandidate.joblib",
   "strategy": "classification_triggered_sliding",
   "config": {
     "family": "lightgbm",

@@ -16,7 +16,7 @@
 | 预测整数类型与测试数据路径 | benchmark.py、test_classification.py、tests_final | FIXED | benchmark 未显式断言 dtype；测试仅接受默认数据布局 | 加整数断言及测试数据环境变量；7 项通过 |
 | 分类候选重建、加载和 Linux 资源 | benchmark_windows_fresh、benchmark_linux_fresh、HANDOFF_D | PASS | 验证覆盖分类候选 | 新重建产物的 14 天标签与归档和 Linux 一致 |
 | 团队双任务包的官方 checker | HANDOFF_D | PENDING | D 需使用最终组合 ZIP | D 集成后执行 |
-| 最新仓库与提交路径 | 2026-11-13 主分支 df0a0b6，对比 3500216 | PASS | 私有仓库连接器 404，通过已登录浏览器核实 | 当前 main 无 classification_c；人工提交前刷新状态 |
+| 最新仓库与提交路径 | 2026-11-13 主分支 df0a0b6，对比 3500216 | PASS | 私有仓库连接器 404，通过已登录浏览器核实 | 当前 main 无 C_classification；人工提交前刷新状态 |
 | 私有访问仅限组员 | GitHub Private 标记 | PENDING | 完整访问人员名单未验收 | 用户在 GitHub Settings 核对 |
 | 人工暂存、提交、推送与 PR | MANUAL_GIT.md | PENDING | 等待用户决定 | 用户按清单检查并执行 |
 

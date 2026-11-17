@@ -8,19 +8,19 @@
 
 ```powershell
 python -m pip install -r requirements.txt psutil
-python classification_c/run.py reproduce
-python classification_c/run.py new
-python classification_c/run.py optimize
-python classification_c/run.py history
-python classification_c/run.py adapt --classification-trigger
-python classification_c/run.py all --classification-trigger --output classification_c/output/recheck
-python classification_c/test_classification.py
-python classification_c/benchmark.py --artifact classification_c/output/recheck/classification_candidate.joblib
-python classification_c/evidence.py --output classification_c/output/recheck
-python classification_c/rebuild_candidate.py --output classification_c/output/classification_candidate.joblib
+python C_classification/run.py reproduce
+python C_classification/run.py new
+python C_classification/run.py optimize
+python C_classification/run.py history
+python C_classification/run.py adapt --classification-trigger
+python C_classification/run.py all --classification-trigger --output C_classification/output/recheck
+python C_classification/test_classification.py
+python C_classification/benchmark.py --artifact C_classification/output/recheck/C_classificationandidate.joblib
+python C_classification/evidence.py --output C_classification/output/recheck
+python C_classification/rebuild_candidate.py --output C_classification/output/C_classificationandidate.joblib
 ```
 
-默认把结果写到实验目录内的 `output/`。保留发布证据时，为上面每个实验子命令加 `--output classification_c/output/recheck`。子命令均接受 `--data` 和 `--output`。分开运行 `history` 或 `adapt` 时，要先在同一输出目录完成 `optimize`。锁定配置验证 CSV、特征源码、实验脚本及运行版本。测试可用环境变量 `CLASSIFICATION_C_DATA` 指定 CSV。
+默认把结果写到实验目录内的 `output/`。保留发布证据时，为上面每个实验子命令加 `--output C_classification/output/recheck`。子命令均接受 `--data` 和 `--output`。分开运行 `history` 或 `adapt` 时，要先在同一输出目录完成 `optimize`。锁定配置验证 CSV、特征源码、实验脚本及运行版本。测试可用环境变量 `CLASSIFICATION_C_DATA` 指定 CSV。
 
 ## 数据、实现和时间顺序
 
@@ -43,7 +43,7 @@ python classification_c/rebuild_candidate.py --output classification_c/output/cl
 | 月度区间与尖峰 | `monthly_accuracy_ci.csv`、`previous_day_spike_diagnostics.csv` |
 | 适应策略与预算 | `strategy_periods.csv`、`strategy_yearly.csv`、`strategy_monthly.csv`、`strategy_monthly_accuracy_ci.csv`、`retraining_log.csv`、`detector_audit.json`、`online_detector_replay.csv` |
 | 候选和小组原策略比较 | `candidate_vs_team.csv`、`historical_week_summary.json` |
-| 模型与接口 | `classification_candidate.joblib`、`candidate_manifest.json`、`handoff.py` |
+| 模型与接口 | `C_classificationandidate.joblib`、`candidate_manifest.json`、`handoff.py` |
 
 逐时预测、逐日报警、原始标签差异及 joblib 留在本地，按运行入口生成。待提交文件的准确范围见 `GIT_UPLOAD_MANIFEST.md`。
 
@@ -53,7 +53,7 @@ python classification_c/rebuild_candidate.py --output classification_c/output/cl
 import joblib
 from handoff import predict_price_up
 
-classification = joblib.load(artifact_dir / 'classification_candidate.joblib')
+classification = joblib.load(artifact_dir / 'C_classificationandidate.joblib')
 price_up = predict_price_up(classification, history, weather_next, features)
 ```
 
@@ -64,8 +64,8 @@ price_up = predict_price_up(classification, history, weather_next, features)
 镜像只装分类用固定版本，运行时可限制为 2 CPU、4 GB、无网络和只读输入。这个验证覆盖分类候选，最终两任务 ZIP 仍由团队运行官方检查。
 
 ```powershell
-docker build -t comp9417-c-check classification_c
-docker run --rm --network none --cpus 2 --memory 4g --read-only --tmpfs /tmp -v "${PWD}:/project:ro" comp9417-c-check python /project/classification_c/benchmark.py
+docker build -t comp9417-c-check C_classification
+docker run --rm --network none --cpus 2 --memory 4g --read-only --tmpfs /tmp -v "${PWD}:/project:ro" comp9417-c-check python /project/C_classification/benchmark.py
 ```
 
 ## 个人贡献记录素材

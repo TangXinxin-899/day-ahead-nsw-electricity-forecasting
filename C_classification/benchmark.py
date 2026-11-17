@@ -18,7 +18,7 @@ from run import DEFAULT_DATA, HERE, official, shared_feature_function
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--artifact', type=Path, default=HERE/'output/classification_candidate.joblib')
+    parser.add_argument('--artifact', type=Path, default=HERE/'output/C_classificationandidate.joblib')
     parser.add_argument('--data', type=Path, default=DEFAULT_DATA)
     parser.add_argument('--compare', type=Path)
     args = parser.parse_args()

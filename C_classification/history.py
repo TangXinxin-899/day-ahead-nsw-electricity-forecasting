@@ -355,7 +355,7 @@ def prepare_candidate(data, config, selected, out):
     if selected.endswith('sliding'):
         training &= data.day >= cutoff - pd.DateOffset(years=3)
     model, cols, fit_s = fit(data, config, training)
-    artifact = out / 'classification_candidate.joblib'
+    artifact = out / 'C_classificationandidate.joblib'
     joblib.dump(bundle(model, cols, config), artifact, compress=3)
     start = time.perf_counter()
     loaded = joblib.load(artifact)

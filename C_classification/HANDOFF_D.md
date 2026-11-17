@@ -15,8 +15,8 @@
 在含官方 CSV 和 harness 的团队根目录：
 
 ```powershell
-python classification_c/rebuild_candidate.py --output classification_c/output/classification_candidate.joblib
-python classification_c/benchmark.py --artifact classification_c/output/classification_candidate.joblib --compare classification_c/output/benchmark_windows_fresh.json
+python C_classification/rebuild_candidate.py --output C_classification/output/C_classificationandidate.joblib
+python C_classification/benchmark.py --artifact C_classification/output/C_classificationandidate.joblib --compare C_classification/output/benchmark_windows_fresh.json
 ```
 
 调用 `predict_price_up(bundle, history, weather_next, features)`。bundle 由 joblib 加载，含 clf、columns、threshold、config。结果为 `nsw_price_up` 整数 Series，48 行、与 weather_next 同索引。接入时只需让分类分支按固定列顺序计算概率并回传该列，团队回归和两列输出接口照常工作。若采用候选，将同一分类配置和训练窗接入组合 train.py。运行时模型参数固定。

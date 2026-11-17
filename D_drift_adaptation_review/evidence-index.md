@@ -1,6 +1,6 @@
 # Member D Evidence Index
 
-Supporting evidence for [Report_D.md](Report_D.md). This file sits in `drift_adaptation_review/`. Links to `../results/` and `../analysis/` point to the repository's committed results and code (commit `12ee487`). Links to `tables/`, `verification/` and `figures/` point to D's review outputs in this folder. Every value quoted in the report was checked against these files. Percentages are shown to the precision used in the report.
+Supporting evidence for [Report_D.md](Report_D.md). This file sits in `D_drift_adaptation_review/`. Links to `../results/` and `../analysis/` point to the repository's committed results and code (commit `12ee487`). Links to `tables/`, `verification/` and `figures/` point to D's review outputs in this folder. Every value quoted in the report was checked against these files. Percentages are shown to the precision used in the report.
 
 ## Report-to-evidence map
 
@@ -143,7 +143,7 @@ The live week, 7–13 December 2026, also starts on a Monday.
 ## Open items for review
 
 1. **Figure file names.** The LaTeX expects `figures/drift-and-retrains.png` and `figures/adaptation-monthly.png`. Copy `05_drift_and_retrains_review.png` and `02_adaptation_monthly_review.png` under those names when building the PDF.
-2. **Rerunning the scripts.** The scripts in `source/` find files relative to the repository root. Put the course CSV at `data/nem_weather_halfhourly_2010_2026.csv`, or set `COMP9417_DATA` to its path, then run, for example, `python drift_adaptation_review/source/build_evidence.py` from any folder. A rerun in the course environment (Python 3.11.13, numpy 2.4.6, pandas 3.1.0, scikit-learn 1.9.1) reproduced every table to within 1e-12 and passed all checks. `final_checks.json` is a one-off record from the original local review and still names that review's local folder.
+2. **Rerunning the scripts.** The scripts in `source/` find files relative to the repository root. Put the course CSV at `data/nem_weather_halfhourly_2010_2026.csv`, or set `COMP9417_DATA` to its path, then run, for example, `python D_drift_adaptation_review/source/build_evidence.py` from any folder. A rerun in the course environment (Python 3.11.13, numpy 2.4.6, pandas 3.1.0, scikit-learn 1.9.1) reproduced every table to within 1e-12 and passed all checks. `final_checks.json` is a one-off record from the original local review and still names that review's local folder.
 3. **Weekly blocks overlap at the year boundary.** The 2025 block starting 31 December 2025 overlaps the 2026 block starting 1 January 2026 by six days. "96 complete weeks" is still correct, but the weeks are not all disjoint.
 4. **Label check depends on the pandas version.** In the course environment (pandas 3.1.0), price labels recomputed from the raw CSV match every stored label. An earlier run under pandas 2.2.3 differed on 1 interval. D's confusion counts use the stored labels in both cases. [Label/runtime comparison](verification/label_runtime_comparison.json)
 5. **Reviewer.** Name a team member to recheck this index against the report.

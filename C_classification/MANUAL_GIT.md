@@ -22,19 +22,19 @@ git diff --stat origin/main
 Get-Content -LiteralPath (Join-Path $prepared 'upload_paths.txt')
 ```
 
-确认 origin 为 TangXinxin-899/comp9417-group-project，工作区干净。检查 main 是否已有 classification_c 或团队近期改了公共特征。
+确认 origin 为 TangXinxin-899/comp9417-group-project，工作区干净。检查 main 是否已有 C_classification 或团队近期改了公共特征。
 
 ## 2. 创建分支并复制待审核文件
 
 ```powershell
 if (@(git status --porcelain).Count -ne 0) { throw '请先处理现有修改' }
-if (Test-Path -LiteralPath 'classification_c') { throw '目标目录已存在，请人工比较' }
-if (@(git ls-tree --name-only origin/main -- classification_c).Count -ne 0) { throw '主分支已存在分类目录，请人工比较' }
+if (Test-Path -LiteralPath 'C_classification') { throw '目标目录已存在，请人工比较' }
+if (@(git ls-tree --name-only origin/main -- C_classification).Count -ne 0) { throw '主分支已存在分类目录，请人工比较' }
 git switch -c feature/classification-c-final origin/main
 if ($LASTEXITCODE -ne 0) { throw '分支创建失败，先核对同名分支' }
-Copy-Item -LiteralPath (Join-Path $prepared 'classification_c') -Destination . -Recurse
+Copy-Item -LiteralPath (Join-Path $prepared 'C_classification') -Destination . -Recurse
 $paths = @(Get-Content -LiteralPath (Join-Path $prepared 'upload_paths.txt'))
-$unexpected = @(git ls-files --others --exclude-standard -- classification_c | Where-Object { $_ -notin $paths })
+$unexpected = @(git ls-files --others --exclude-standard -- C_classification | Where-Object { $_ -notin $paths })
 if ($unexpected.Count -ne 0) { throw "存在清单外文件：$unexpected" }
 git status --short --untracked-files=all
 ```
@@ -52,7 +52,7 @@ git diff --cached --check
 git status
 ```
 
-核对数据、凭据、主机路径、他人成果、版本及图表。暂存文件应全部在 classification_c 下。
+核对数据、凭据、主机路径、他人成果、版本及图表。暂存文件应全部在 C_classification 下。
 
 ## 4. 人工提交与推送
 
@@ -72,6 +72,6 @@ Add price classification experiments and reproducibility evidence
 
 Adds C's price-direction experiments, including the two official baselines, Logistic Regression, HistGradientBoosting and a LightGBM candidate. The optimized LightGBM reaches 81.69% balanced accuracy in 2014. The original Hist model leads the frozen historical comparison. The classification-error-triggered LightGBM gains 0.18 and 0.24 percentage points over the rerun team Hist strategy in the development and later periods. Paired weekly sensitivity ranges include zero, so the team Hist strategy remains the recommended default.
 
-The locked historical and adaptation predictions match the archived outputs. Seven tests pass. The rebuilt candidate produces the same 672 classification labels on Windows and a restricted Linux container. For reproduction, run `python classification_c/run.py all --classification-trigger --output classification_c/output/recheck` with the official CSV and Python 3.11 dependencies. For the delivery checks, see the README and HANDOFF_D.
+The locked historical and adaptation predictions match the archived outputs. Seven tests pass. The rebuilt candidate produces the same 672 classification labels on Windows and a restricted Linux container. For reproduction, run `python C_classification/run.py all --classification-trigger --output C_classification/output/recheck` with the official CSV and Python 3.11 dependencies. For the delivery checks, see the README and HANDOFF_D.
 
 HANDOFF_D provides the optional integration contract and rebuild steps. EVIDENCE_FOR_E links the metrics, plots and statistical limitations. D still checks the final combined ZIP.

@@ -1,6 +1,6 @@
 # Git 上传清单
 
-目标：团队 checkout 根目录下的 classification_c。基线检查日期 2026-11-13，main df0a0b6 无此目录。提交前人工核对新版本与访问名单。
+目标：团队 checkout 根目录下的 C_classification。基线检查日期 2026-11-13，main df0a0b6 无此目录。提交前人工核对新版本与访问名单。
 
 分类模型由重建命令生成，二进制和逐时明细保留在本地审核副本。以下聚合 CSV含衍生统计，PNG 含用于分析的历史片段，提交范围为课程允许的组内私有仓库。
 
@@ -70,7 +70,7 @@
 | `output/benchmark_rebuild.json` | 510 | 旧日志或冗余运行记录；本次验收证据已单列 |
 | `output/benchmark_windows.json` | 469 | 旧日志或冗余运行记录；本次验收证据已单列 |
 | `output/candidate_rebuilt.joblib` | 161819 | 可重建模型；运行对应阶段或 rebuild_candidate.py |
-| `output/classification_candidate.joblib` | 161808 | 可重建模型；运行对应阶段或 rebuild_candidate.py |
+| `output/C_classificationandidate.joblib` | 161808 | 可重建模型；运行对应阶段或 rebuild_candidate.py |
 | `output/hist_2014_default.joblib` | 247220 | 可重建模型；运行对应阶段或 rebuild_candidate.py |
 | `output/hist_after_frozen.joblib` | 245207 | 可重建模型；运行对应阶段或 rebuild_candidate.py |
 | `output/hist_before_frozen.joblib` | 245205 | 可重建模型；运行对应阶段或 rebuild_candidate.py |
