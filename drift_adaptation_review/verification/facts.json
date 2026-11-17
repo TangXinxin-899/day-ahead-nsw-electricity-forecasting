@@ -1,0 +1,237 @@
+{
+  "detector_summary": [
+    {
+      "detector": "input",
+      "threshold": 1.339701093224106,
+      "first_alarm": "2016-04-13",
+      "last_alarm": "2026-10-31",
+      "alarm_days": 2628,
+      "alarm_share_pct": 60.805182785747334,
+      "episodes": 34,
+      "longest_episode_days": 340,
+      "triggers_used": 0
+    },
+    {
+      "detector": "error",
+      "threshold": 3.3680717324965723,
+      "first_alarm": "2015-01-01",
+      "last_alarm": "2026-10-31",
+      "alarm_days": 2617,
+      "alarm_share_pct": 60.55067098565479,
+      "episodes": 29,
+      "longest_episode_days": 1048,
+      "triggers_used": 6
+    }
+  ],
+  "first_cooldown_eligible": "2016-06-23",
+  "decision_counts": {
+    "budget_exhausted": 698,
+    "cooldown": 1913,
+    "no_error_alarm": 1705,
+    "replace_next_day": 6
+  },
+  "last_trigger_observed": "2024-11-14",
+  "last_trigger_effective": "2024-11-15",
+  "post_budget_alarm_days": 698,
+  "post_budget_total_days": 716,
+  "perf": [
+    {
+      "strategy": "frozen_selected",
+      "period": "development_2015_2024",
+      "half_hours": 175344,
+      "MAPE": 3.7245746021541812,
+      "MAE": 285.1569160166228,
+      "Acc": 75.80755543388996,
+      "BalAcc": 73.51192122539739,
+      "reg_retrains_total": 0,
+      "clf_retrains_total": 0
+    },
+    {
+      "strategy": "frozen_selected",
+      "period": "reserved_2025_2026",
+      "half_hours": 32112,
+      "MAPE": 5.884138436062321,
+      "MAE": 399.2750923192369,
+      "Acc": 75.36123567513702,
+      "BalAcc": 75.04105365607627,
+      "reg_retrains_total": 0,
+      "clf_retrains_total": 0
+    },
+    {
+      "strategy": "frozen_selected",
+      "period": "full_2015_2026",
+      "half_hours": 207456,
+      "MAPE": 4.058852298795677,
+      "MAE": 302.8212056849358,
+      "Acc": 75.73846984420793,
+      "BalAcc": 73.76533965348511,
+      "reg_retrains_total": 0,
+      "clf_retrains_total": 0
+    },
+    {
+      "strategy": "periodic_expanding",
+      "period": "development_2015_2024",
+      "half_hours": 175344,
+      "MAPE": 3.2162984346330377,
+      "MAE": 246.42514533681407,
+      "Acc": 78.0944885482252,
+      "BalAcc": 76.92349555462287,
+      "reg_retrains_total": 6,
+      "clf_retrains_total": 6
+    },
+    {
+      "strategy": "periodic_expanding",
+      "period": "reserved_2025_2026",
+      "half_hours": 32112,
+      "MAPE": 4.470336549079352,
+      "MAE": 305.9658929731686,
+      "Acc": 81.27179870453413,
+      "BalAcc": 81.20576810198597,
+      "reg_retrains_total": 6,
+      "clf_retrains_total": 6
+    },
+    {
+      "strategy": "periodic_expanding",
+      "period": "full_2015_2026",
+      "half_hours": 207456,
+      "MAPE": 3.410410303805778,
+      "MAE": 255.64142487608325,
+      "Acc": 78.58630263766774,
+      "BalAcc": 77.67759503259792,
+      "reg_retrains_total": 6,
+      "clf_retrains_total": 6
+    },
+    {
+      "strategy": "periodic_sliding",
+      "period": "development_2015_2024",
+      "half_hours": 175344,
+      "MAPE": 3.2589260750007933,
+      "MAE": 249.86033183280247,
+      "Acc": 77.08903640843143,
+      "BalAcc": 75.7835462937788,
+      "reg_retrains_total": 6,
+      "clf_retrains_total": 6
+    },
+    {
+      "strategy": "periodic_sliding",
+      "period": "reserved_2025_2026",
+      "half_hours": 32112,
+      "MAPE": 4.375949344567847,
+      "MAE": 303.0611310441428,
+      "Acc": 81.84790732436473,
+      "BalAcc": 81.8270365765678,
+      "reg_retrains_total": 6,
+      "clf_retrains_total": 6
+    },
+    {
+      "strategy": "periodic_sliding",
+      "period": "full_2015_2026",
+      "half_hours": 207456,
+      "MAPE": 3.431829491784773,
+      "MAE": 258.09525424658926,
+      "Acc": 77.8256594169366,
+      "BalAcc": 76.86421661839027,
+      "reg_retrains_total": 6,
+      "clf_retrains_total": 6
+    },
+    {
+      "strategy": "triggered_sliding",
+      "period": "development_2015_2024",
+      "half_hours": 175344,
+      "MAPE": 3.2450832138419723,
+      "MAE": 248.75077956369762,
+      "Acc": 77.82929555616388,
+      "BalAcc": 76.50342743230858,
+      "reg_retrains_total": 6,
+      "clf_retrains_total": 6
+    },
+    {
+      "strategy": "triggered_sliding",
+      "period": "reserved_2025_2026",
+      "half_hours": 32112,
+      "MAPE": 4.301675900278234,
+      "MAE": 299.6493965764803,
+      "Acc": 82.09080717488789,
+      "BalAcc": 82.0662384128097,
+      "reg_retrains_total": 6,
+      "clf_retrains_total": 6
+    },
+    {
+      "strategy": "triggered_sliding",
+      "period": "full_2015_2026",
+      "half_hours": 207456,
+      "MAPE": 3.4086326139405054,
+      "MAE": 256.62934846271463,
+      "Acc": 78.48893259293537,
+      "BalAcc": 77.50810543413009,
+      "reg_retrains_total": 6,
+      "clf_retrains_total": 6
+    },
+    {
+      "strategy": "baseline_1",
+      "period": "development_2015_2024",
+      "half_hours": 175344,
+      "MAPE": 5.896838348790601,
+      "MAE": 459.3374063555069,
+      "Acc": 73.23375764212064,
+      "BalAcc": 72.6681544127019,
+      "reg_retrains_total": 0,
+      "clf_retrains_total": 0
+    },
+    {
+      "strategy": "baseline_1",
+      "period": "reserved_2025_2026",
+      "half_hours": 32112,
+      "MAPE": 7.532999618451309,
+      "MAE": 532.3457763452915,
+      "Acc": 76.95876930742402,
+      "BalAcc": 76.97465597097333,
+      "reg_retrains_total": 0,
+      "clf_retrains_total": 0
+    },
+    {
+      "strategy": "baseline_1",
+      "period": "full_2015_2026",
+      "half_hours": 207456,
+      "MAPE": 6.1500988507348415,
+      "MAE": 470.6383317426346,
+      "Acc": 73.8103501465371,
+      "BalAcc": 73.42058026837645,
+      "reg_retrains_total": 0,
+      "clf_retrains_total": 0
+    },
+    {
+      "strategy": "baseline_7",
+      "period": "development_2015_2024",
+      "half_hours": 175344,
+      "MAPE": 6.949436148520261,
+      "MAE": 545.178096598686,
+      "Acc": 70.39305593576056,
+      "BalAcc": 69.89460314443399,
+      "reg_retrains_total": 0,
+      "clf_retrains_total": 0
+    },
+    {
+      "strategy": "baseline_7",
+      "period": "reserved_2025_2026",
+      "half_hours": 32112,
+      "MAPE": 10.00066176159464,
+      "MAE": 703.8246708395615,
+      "Acc": 73.06614349775785,
+      "BalAcc": 73.03140231395399,
+      "reg_retrains_total": 0,
+      "clf_retrains_total": 0
+    },
+    {
+      "strategy": "baseline_7",
+      "period": "full_2015_2026",
+      "half_hours": 207456,
+      "MAPE": 7.421733680946628,
+      "MAE": 569.7349124633658,
+      "Acc": 70.80682168749036,
+      "BalAcc": 70.41672889497698,
+      "reg_retrains_total": 0,
+      "clf_retrains_total": 0
+    }
+  ]
+}
