@@ -11,7 +11,7 @@
 
 
 
-<title>evidence-index</title>
+<title>Report_A</title>
 
 <script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -352,455 +352,95 @@ display: none;
 </div>
 
 
-<div id="member-a-evidence-index" class="section level1">
-<h1>Member A Evidence Index</h1>
-<p>Supporting evidence for <a href="Report_A.md">Report_A.md</a>. Values
-come from the repository’s committed results and, where marked,
-read-only checks of the released CSV. Shares in the underlying CSVs use
-a 0–1 scale. Displayed shares below use percentages.</p>
-<div id="report-to-evidence-map" class="section level2">
-<h2>Report-to-evidence map</h2>
-<table>
-<colgroup>
-<col width="50%" />
-<col width="50%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Report content</th>
-<th>Evidence section</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Introduction: outcomes, forecast timing and inputs</td>
-<td><a href="#data-and-classification-target">Data and classification
-target</a></td>
-</tr>
-<tr class="even">
-<td>Data Analysis: coverage, distributions and annual comparisons</td>
-<td><a href="#selected-annual-rows">Selected annual rows</a></td>
-</tr>
-<tr class="odd">
-<td>Data Analysis: previous-day price spikes and class shares</td>
-<td><a href="#price-and-label-checks">Price and label checks</a></td>
-</tr>
-<tr class="even">
-<td>Data Analysis: class recalls and ordinary accuracy</td>
-<td><a href="#class-share-and-classifier-performance">Class share and
-classifier performance</a></td>
-</tr>
-<tr class="odd">
-<td>Data Analysis and Figure 04: normalised daily shapes and
-clustering</td>
-<td><a href="#day-types-and-figure-04">Day types and Figure 04</a></td>
-</tr>
-<tr class="even">
-<td>Data Analysis and Figure 08: distance, error and alarm overlap</td>
-<td><a href="#distance-error-and-figure-08">Distance, error, and Figure
-08</a></td>
-</tr>
-</tbody>
-</table>
+<div id="report_a" class="section level1">
+<h1>Report_A</h1>
+<p>Member A: Introduction, Data Analysis and figure captions. Supporting
+calculations and sources are in the <a href="evidence-index.md">evidence
+index</a>.</p>
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>Day-ahead demand forecasts help electricity market participants plan
+generation and prepare for changes in load. This project forecasts two
+outcomes for New South Wales (NSW) over the following market day’s 48
+half-hours. The regression model estimates operational demand in MW. The
+classifier predicts whether each half-hour’s spot price will strictly
+exceed the mean NSW price of the preceding market day. We also examine
+how forecast performance changes over time and whether retraining helps
+when the conditions seen in training become less representative. <a href="evidence-index.md#data-and-classification-target">Target
+definition</a></p>
+<p>The project dataset combines AEMO market observations for NSW,
+Queensland and Victoria with Open-Meteo weather data for Sydney,
+Brisbane and Melbourne. The forecasting protocol uses market
+observations available at the close of the preceding day and treats the
+target day’s reanalysis weather as known. In operation, weather
+forecasts would add another source of uncertainty. The project dataset
+linearly interpolates the hourly weather values to half-hourly
+intervals.</p>
 </div>
-<div id="data-and-classification-target" class="section level2">
-<h2>Data and classification target</h2>
-<table>
-<colgroup>
-<col width="33%" />
-<col width="33%" />
-<col width="33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Check</th>
-<th>Evidence</th>
-<th>Where to verify</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Coverage and completeness</td>
-<td>295,104 half-hours, 18 numeric variables, 6,148 complete market days
-with 48 rows each. Read-only CSV check found 0 missing or non-finite
-numeric values, 0 duplicate timestamps, and a regular 30-minute
-grid.</td>
-<td><a href="results/metadata.json">Run metadata</a> · <a href="data/README.md">Data dictionary</a></td>
-</tr>
-<tr class="even">
-<td>Market timing</td>
-<td>1 January 2010 through 31 October 2026 by market day. Timestamps run
-from <code>2010-01-01 00:30</code> to <code>2026-11-01 00:00</code>.
-Fixed AEST (UTC+10) year-round. Timestamp <code>00:00</code> ends the
-preceding market day.</td>
-<td><a href="data/README.md">Data dictionary</a> · <a href="harness/dayahead.py">Official day-ahead functions</a></td>
-</tr>
-<tr class="odd">
-<td>Forecast inputs</td>
-<td>Forecast the next 48 half-hours after the current market day closes.
-Use demand and prices up to that close and target-day calendar and
-weather inputs. The course treats target-day reanalysis weather as
-available, an idealised assumption for operational forecasting.</td>
-<td><a href="specs/project_spec.pdf#page=2">Course specification,
-p. 2</a> · <a href="harness/dayahead.py#L31">Official input
-split</a></td>
-</tr>
-<tr class="even">
-<td>NSW operational demand</td>
-<td>Mean 7,918.31 MW, median 7,838.61 MW, min–max 2,581.84–14,579.86
-MW.</td>
-<td><a href="results/data_summary.csv">Descriptive statistics</a></td>
-</tr>
-<tr class="odd">
-<td>NSW spot price</td>
-<td>Mean 76.17 AUD/MWh, median 53.11 AUD/MWh, min–max −587.71–17,500.00
-AUD/MWh. Raw CSV count: 6,160 negative intervals (2.09%).</td>
-<td><a href="results/data_summary.csv">Descriptive statistics</a> · <a href="results/annual_data_summary.csv">Annual statistics</a></td>
-</tr>
-<tr class="even">
-<td>Positive class</td>
-<td>For each target-day half-hour, compare its observed price with the
-arithmetic mean of all 48 prices on the preceding market day. Class 1
-requires strict <code>&gt;</code>. Equality is class 0. The model’s
-<code>0.5</code> probability cutoff is a separate decision rule.</td>
-<td><a href="harness/dayahead.py">Official target</a> · <a href="my_package/training_config.json">Training configuration</a></td>
-</tr>
-</tbody>
-</table>
-<div id="selected-annual-rows" class="section level3">
-<h3>Selected annual rows</h3>
-<table>
-<colgroup>
-<col width="20%" />
-<col width="20%" />
-<col width="20%" />
-<col width="20%" />
-<col width="20%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Market year</th>
-<th align="right">Mean NSW demand (MW)</th>
-<th align="right">Mean NSW spot price (AUD/MWh)</th>
-<th align="right">Negative-price share</th>
-<th align="right">Positive-class share</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>2010</td>
-<td align="right">8,807.19</td>
-<td align="right">30.89</td>
-<td align="right">0.04%</td>
-<td align="right">46.05% (see denominator check)</td>
-</tr>
-<tr class="even">
-<td>2014</td>
-<td align="right">7,917.81</td>
-<td align="right">42.78</td>
-<td align="right">0.00%</td>
-<td align="right">48.62%</td>
-</tr>
-<tr class="odd">
-<td>2020</td>
-<td align="right">7,709.76</td>
-<td align="right">59.89</td>
-<td align="right">0.20%</td>
-<td align="right">38.67%</td>
-</tr>
-<tr class="even">
-<td>2021</td>
-<td align="right">7,551.97</td>
-<td align="right">72.60</td>
-<td align="right">2.41%</td>
-<td align="right">41.28%</td>
-</tr>
-<tr class="odd">
-<td>2022</td>
-<td align="right">7,608.45</td>
-<td align="right">182.71</td>
-<td align="right">2.87%</td>
-<td align="right">48.24%</td>
-</tr>
-<tr class="even">
-<td>2025</td>
-<td align="right">7,496.70</td>
-<td align="right">103.32</td>
-<td align="right">13.07%</td>
-<td align="right">46.40%</td>
-</tr>
-<tr class="odd">
-<td>2026, January–October</td>
-<td align="right">7,554.74</td>
-<td align="right">79.74</td>
-<td align="right">3.80%</td>
-<td align="right">51.91%</td>
-</tr>
-</tbody>
-</table>
-<p>Source <a href="results/annual_data_summary.csv">annual_data_summary.csv</a>. A
-like-for-like January–October check on the released CSV gives 2025
-negative-price and positive-class shares of 11.11% and 46.35%,
-respectively. The two shares have different thresholds and can move
-independently.</p>
+<div id="data-analysis" class="section level2">
+<h2>Data Analysis</h2>
+<p>The data cover 6,148 complete market days from 1 January 2010 through
+31 October 2026, with 295,104 observations and no gaps or duplicate
+timestamps. The timestamps record interval ends in fixed AEST (UTC+10),
+so the interval ending at midnight belongs to the preceding market day.
+NSW demand averaged 7,918 MW across the dataset. Its annual mean fell
+from 8,807 MW in 2010 to 7,497 MW in 2025. Spot prices had a median of
+53.11 AUD/MWh and ranged from −587.71 to 17,500 AUD/MWh. The analysis
+retains both negative prices and spikes as observed. <a href="../results/annual_data_summary.csv">Annual statistics</a></p>
+<p>Negative prices and positive classification labels measure different
+things. Across the comparable January–October periods, the
+negative-price share fell from 11.11% in 2025 to 3.80% in 2026, while
+the positive-label share rose from 46.35% to 51.91%. A large spike can
+raise the previous day’s mean and make the following day’s threshold
+harder to exceed. For example, replacing only the largest price on 2 May
+2024 with that day’s median would reduce the threshold for 3 May from
+208.14 to 99.90 AUD/MWh. Holding 3 May’s observed prices fixed, the
+number above the threshold would rise from 4 to 39 out of 48. Class mix
+also affects ordinary accuracy. In a separate comparison using the same
+fitted classifier in 2020 and 2021, the positive share rose from 38.67%
+to 41.28%, while both class recalls fell. Changes in aggregate accuracy
+therefore need to be read alongside the class-specific results. <a href="evidence-index.md#price-and-label-checks">Price and label
+checks</a> · <a href="evidence-index.md#class-share-and-classifier-performance">Same-fit
+classifier comparison</a></p>
+<p>To compare the shapes of daily demand profiles, we divide each day’s
+48 demand values by that day’s mean. The resulting curves retain the
+timing and relative height of peaks. We fit PCA and k-means using only
+2010–2013 and keep that reference fixed. Five components retain 96.24%
+of training variance, and <code>k=2</code> gives the highest silhouette
+score among the candidates tested (0.4124). Figure 04 shows that Cluster
+0 peaks near 18:00, while Cluster 1 has a broader daytime plateau and
+peaks at 15:30. Cluster 0 accounts for 50.96% of days in 2010 and 98.63%
+in 2025. <a href="../results/figures/04_daytypes.png">Figure 04</a> · <a href="../results/cluster_selection.csv">Cluster selection</a> · <a href="../results/cluster_year_shares.csv">Annual cluster shares</a></p>
+<p>Cluster assignment tells us which historical centre is closest.
+Distance shows how close the match is. All 304 days in January–October
+2026 were assigned to Cluster 0, yet 223 exceeded the 99th percentile of
+training distances. In the historical simulation, frozen demand MAPE
+averaged 5.31% on out-of-reference days and 3.32% on other days. The
+separate input detector flagged 1,222 of the 1,599 out-of-reference
+days. The overlap suggests that the two diagnostics capture some of the
+same changes, while the unmatched days show that they measure different
+aspects of the data. Figure 08 shows an observational association.
+Seasonal differences and long-run changes may affect both the distance
+and the error. The realised day types are used retrospectively to
+examine model performance. <a href="evidence-index.md#distance-error-and-figure-08">Distance and alarm
+evidence</a> <a href="../results/figures/08_daytype_shift_error.png">Figure
+08</a></p>
 </div>
-<div id="price-and-label-checks" class="section level3">
-<h3>Price and label checks</h3>
-<ul>
-<li>The committed annual table includes the first 48 intervals of 2010
-as class 0 because the previous day’s threshold is unavailable. Table
-share: 8,068 / 17,520 = 46.05%. Among intervals with an available
-threshold: 8,068 / 17,472 = 46.18%. Check the intended denominator
-before using this row. <a href="analysis/supplement.py#L13">Annual table
-code</a></li>
-<li>Exact equality check, <code>2017-05-14 18:30</code> AEST: the
-observed price and the official preceding-day mean are both 85.04
-AUD/MWh, so the harness assigns 0. The vectorised analysis produces
-85.03999999999999 for that mean and assigns 1. Record which convention
-underlies any exact count. <a href="harness/dayahead.py#L40">Official
-target</a> · <a href="analysis/experiment.py#L43">Vectorised
-target</a></li>
-<li>Illustrative spike check on the original CSV: on 2 May 2024, the
-largest half-hour price was 5,278.95 AUD/MWh and the daily mean was
-208.14 AUD/MWh. A sensitivity calculation replacing only that interval
-with the daily median of 83.53 would lower the following day’s threshold
-by <code>(5,278.95 − 83.53) / 48</code> to 99.90 AUD/MWh. The 3 May
-positive count is 4 of 48 under the observed threshold and 39 of 48 in
-the sensitivity calculation. The observed data and training use the
-original prices.</li>
-</ul>
-</div>
-<div id="class-share-and-classifier-performance" class="section level3">
-<h3>Class share and classifier performance</h3>
-<p>The selected expanding-window classifier uses the same fit for both
-years below. That fit first predicts on 1 January 2020, and the
-following replacement takes effect on 1 January 2022. Read-only
-reaggregation uses the committed interval-level truths and predictions,
-grouped by the market date after subtracting 30 minutes from each
-timestamp. Class recall is the fraction correctly classified among
-observations of that true class. <a href="results/selected_predictions.csv.gz">Selected interval
-predictions</a> · <a href="results/retraining_log.csv">Retraining
-dates</a></p>
-<table style="width:100%;">
-<colgroup>
-<col width="14%" />
-<col width="14%" />
-<col width="14%" />
-<col width="14%" />
-<col width="14%" />
-<col width="14%" />
-<col width="14%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Market year</th>
-<th align="right">Half-hours</th>
-<th align="right">Actual class 1</th>
-<th align="right">Class 0 recall</th>
-<th align="right">Class 1 recall</th>
-<th align="right">Accuracy</th>
-<th align="right">Balanced accuracy</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>2020</td>
-<td align="right">17,568</td>
-<td align="right">38.67%</td>
-<td align="right">83.28%</td>
-<td align="right">71.97%</td>
-<td align="right">78.90%</td>
-<td align="right">77.62%</td>
-</tr>
-<tr class="even">
-<td>2021</td>
-<td align="right">17,520</td>
-<td align="right">41.28%</td>
-<td align="right">81.67%</td>
-<td align="right">69.29%</td>
-<td align="right">76.56%</td>
-<td align="right">75.48%</td>
-</tr>
-</tbody>
-</table>
-<p>Interpretation check for C: if <code>p</code> is the true
-positive-class share and <code>R0</code>, <code>R1</code> are the two
-recalls, accuracy is <code>(1 − p) × R0 + p × R1</code> and balanced
-accuracy is <code>(R0 + R1) / 2</code>. The class mix can change
-accuracy through the weights. In this comparison both recalls also fall,
-so the measured change includes a change in within-class performance. <a href="harness/dayahead.py">Official metric definitions</a></p>
-</div>
-</div>
-<div id="day-types-and-figure-04" class="section level2">
-<h2>Day types and Figure 04</h2>
-<table>
-<colgroup>
-<col width="33%" />
-<col width="33%" />
-<col width="33%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Check</th>
-<th>Evidence</th>
-<th>Where to verify</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Representation</td>
-<td>Each complete market day contributes 48 NSW demand values divided by
-their own day’s mean. The resulting curve has mean 1 and expresses
-relative shape.</td>
-<td><a href="analysis/experiment.py#L160">Clustering code</a></td>
-</tr>
-<tr class="even">
-<td>Fixed reference</td>
-<td>Fit PCA and k-means on 1,461 days in 2010–2013. Apply the same
-transformation and fitted centres to later days. Five PCA components
-retain 96.24% of training variance.</td>
-<td><a href="analysis/experiment.py#L160">Clustering code</a> · <a href="results/selection.json">Selection configuration</a></td>
-</tr>
-<tr class="odd">
-<td>Choice of k</td>
-<td>Highest training silhouette is 0.41244 at <code>k=2</code>. The
-scores for <code>k=3, 4, 5, 6</code> are 0.34320, 0.30731, 0.33516, and
-0.32279. Silhouette uses a fixed-seed sample of 1,000 training
-days.</td>
-<td><a href="results/cluster_selection.csv">Candidate scores</a></td>
-</tr>
-<tr class="even">
-<td>Profile shape</td>
-<td>Cluster 0 has 794 reference days and a peak of 1.178× its daily mean
-at 18:00 interval start. Cluster 1 has 667 reference days and a broader
-daytime plateau, peaking at 1.133× at 15:30 interval start.</td>
-<td><a href="results/daytypes.csv">Daily assignments</a> · <a href="results/cluster_profiles.csv">Back-projected centres</a></td>
-</tr>
-<tr class="odd">
-<td>Yearly shares</td>
-<td>Cluster 0 share rises from 50.96% in 2010 to 84.15% in 2020, 98.63%
-in 2025, and 100% in January–October 2026.</td>
-<td><a href="results/cluster_year_shares.csv">Annual cluster
-shares</a></td>
-</tr>
-</tbody>
-</table>
-<div id="figure-04-caption-fields" class="section level3">
-<h3>Figure 04 caption fields</h3>
-<ul>
-<li>Left panel x-axis: half-hour interval <strong>start</strong> in
-AEST, 00:00 to 23:30. Y-axis: NSW demand divided by the day’s mean,
-unitless. Lines: two k-means centres projected back from PCA space.</li>
-<li>Right panel: share of complete market days assigned to each fixed
-cluster by year. The 2026 point covers January–October.</li>
-<li>Refer to the 2010–2013 fixed reference in the caption. <a href="results/figures/04_daytypes.png">Figure 04</a></li>
-</ul>
-</div>
-</div>
-<div id="distance-error-and-figure-08" class="section level2">
-<h2>Distance, error, and Figure 08</h2>
-<ul>
-<li>An out-of-reference day has Euclidean distance to its nearest centre
-above the <strong>99th percentile of the 2010–2013 training
-distances</strong> (about 0.58594 in PCA space). Nearest-centre
-assignment is made for every day. In January–October 2026, all 304 days
-were assigned to Cluster 0 and 223 of 304 were out of reference. The
-same months in 2025 had 300 of 304 Cluster 0 days and 232 of 304 out of
-reference. <a href="results/daytypes.csv">Daily assignments</a> · <a href="analysis/experiment.py#L169">Cutoff calculation</a></li>
-<li>The within-cluster comparison also changes over time. In Cluster 0,
-frozen selected demand MAPE was 2.49% in 2015 (222 days) and 6.29% in
-2025 (360 days). Cluster 1 had only five days in 2025 and zero in the
-2026 partial year. Show the sample size when comparing clusters. <a href="results/cluster_error.csv">Errors by year and cluster</a></li>
-</ul>
-<table>
-<colgroup>
-<col width="22%" />
-<col width="25%" />
-<col width="25%" />
-<col width="25%" />
-</colgroup>
-<thead>
-<tr class="header">
-<th>Group in historical simulation</th>
-<th align="right">Days</th>
-<th align="right">Frozen demand MAPE</th>
-<th align="right">Frozen price accuracy</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Within day-type reference</td>
-<td align="right">2,723</td>
-<td align="right">3.32%</td>
-<td align="right">74.82%</td>
-</tr>
-<tr class="even">
-<td>Outside day-type reference</td>
-<td align="right">1,599</td>
-<td align="right">5.31%</td>
-<td align="right">77.30%</td>
-</tr>
-<tr class="odd">
-<td>Input alarm inactive</td>
-<td align="right">1,694</td>
-<td align="right">3.60%</td>
-<td align="right">77.05%</td>
-</tr>
-<tr class="even">
-<td>Input alarm active</td>
-<td align="right">2,628</td>
-<td align="right">4.35%</td>
-<td align="right">74.89%</td>
-</tr>
-</tbody>
-</table>
-<p>Group values are means of daily metrics for
-<code>frozen_selected</code> over January 2015–October 2026. The
-classification column is ordinary accuracy. Group comparisons are
-descriptive and may reflect time, season, and group composition. Joining
-the 4,322 frozen daily scores to day-type distances gives a pooled
-Pearson correlation of 0.499 between distance and demand MAPE. This
-calculation uses one observation per market day and no seasonal or trend
-adjustment. <a href="results/drift_error_association.csv">Drift and
-error table</a> · <a href="results/daily_metrics.csv">Daily metrics</a>
-· <a href="results/daytypes.csv">Day-type distances</a></p>
-<div id="figure-08-caption-fields" class="section level3">
-<h3>Figure 08 caption fields</h3>
-<ul>
-<li>Left panel: one point per market day. X-axis is distance to the
-nearest fixed training centre in PCA space. Y-axis is the frozen
-selected demand model’s daily MAPE (%).</li>
-<li>Right panel: yearly mean daily MAPE (%) and yearly proportion of
-days outside the training reference (%). Period: January 2015 to October
-2026.</li>
-<li>The day type is based on observed demand and is joined to errors for
-retrospective analysis. <a href="results/figures/08_daytype_shift_error.png">Figure 08</a></li>
-</ul>
-</div>
-<div id="detector-and-december-checks-for-d" class="section level3">
-<h3>Detector and December checks for D</h3>
-<ul>
-<li>Day-type distance and the input alarm use different inputs and
-cutoffs. The input alarm is a 28-day mean of the daily RMS of four
-inputs standardised against their 2010–2013 calendar month: mean NSW
-demand, Sydney temperature and solar radiation, and transformed mean NSW
-price. Its cutoff is the 2014 P99 of about 1.33970. The simulated
-triggered strategy uses the separate frozen-demand error alarm. <a href="analysis/experiment.py#L77">Detector code</a> · <a href="results/drift_daily.csv">Daily alarms</a></li>
-<li>Same-day join of input alarms with day types: alarm active and
-outside reference 1,222 days, alarm active and within reference 1,406,
-alarm inactive and outside reference 377, and alarm inactive and within
-reference 1,317. The two signals overlap and also capture different
-days. <a href="results/drift_daily.csv">Daily alarms</a> · <a href="results/daytypes.csv">Day types</a></li>
-<li>December context: 24 seven-day blocks beginning 1, 8, 15, or 22
-December across 2020–2025, drawn from the selected historical
-simulation. The four 2025 reserved blocks range from 6.28% to 11.24%
-MAPE and 75.40% to 93.81% balanced accuracy. The 2025 block beginning 8
-December has 6.55% MAPE and 87.81% balanced accuracy. Treat the weeks as
-historical seasonal evidence. The forecast origin and weekday alignment
-can differ from the live week, and future interval coverage would
-require separate calibration. <a href="results/december_week_analogues.csv">December analogues</a> · <a href="analysis/validation_detail.py#L19">Week selection code</a></li>
-</ul>
-</div>
+<div id="figure-captions" class="section level2">
+<h2>Figure captions</h2>
+<p><strong>Figure 04. Typical NSW demand profiles and their yearly
+prevalence.</strong> The left panel shows the two cluster centres
+projected back from PCA space, with demand divided by its daily mean and
+half-hours labelled by interval start in AEST. The right panel shows the
+yearly shares assigned using the fixed 2010–2013 reference. The 2026
+shares cover January–October. <a href="../results/figures/04_daytypes.png">Figure 04</a></p>
+<p><strong>Figure 08. Distance from the training day-type reference and
+frozen demand forecast error.</strong> Each point in the left panel is
+one market day, with the nearest training-centre distance in PCA space
+on the horizontal axis and daily MAPE (%) on the vertical axis. The
+right panel shows annual mean daily MAPE and the percentage of days
+beyond the training distance’s 99th percentile. The simulation spans
+January 2015 through October 2026. <a href="../results/figures/08_daytype_shift_error.png">Figure 08</a></p>
 </div>
 </div>
 
