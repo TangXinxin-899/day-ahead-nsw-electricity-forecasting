@@ -1,0 +1,35 @@
+{
+  "selected": {
+    "reg": "tree",
+    "clf": "tree"
+  },
+  "best": {
+    "reg_linear": {
+      "param": 1000,
+      "score": 2.964433568546405
+    },
+    "reg_tree": {
+      "param": 31,
+      "score": 2.4308385119544513
+    },
+    "clf_linear": {
+      "param": 1,
+      "score": 78.78203174435667
+    },
+    "clf_tree": {
+      "param": 31,
+      "score": 81.60516891087958
+    }
+  },
+  "threshold": 0.5,
+  "seed": 9417,
+  "final_strategy": {
+    "reg": "periodic_expanding",
+    "clf": "periodic_expanding"
+  },
+  "cluster_k": 2,
+  "pca_components": 5,
+  "pca_variance": 0.9624244665482549,
+  "input_threshold": 1.339701093224106,
+  "error_threshold": 3.3680717324965723
+}
