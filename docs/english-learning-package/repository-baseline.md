@@ -8,4 +8,4 @@ The large source CSV, duplicate copies of `code.zip` and `submission.zip`, cache
 
 During upload preparation, all Python files were parsed and the 16 original Python sources were checked byte for byte. Full training, experiments and the official checker were outside that preparation run. The PASS status and scores in `results/` are historical records. Check the actual final files before submission using the team work allocation.
 
-Keep the baseline model manifest, selection and results in sync and record any future updates. The GitHub account is TangXinxin-899. Keep the repository private. Member invitations were deferred to the next session.
+Keep the baseline model manifest, selection and results in sync and record any future updates. The repository is held under D's GitHub account. Keep the repository private. Member invitations were deferred to the next session.

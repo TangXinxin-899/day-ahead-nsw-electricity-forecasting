@@ -2,14 +2,14 @@
 
 Follow the A–E assignments and check off each item when complete. See the [full work allocation](five-member-work-allocation.md) for detailed tasks and review criteria.
 
-## A (@lenovocarry)
+## A
 
 - [ ] Summarise the data, negative prices, price spikes and class proportions.
 - [ ] Explain the fixed PCA and clustering, the choice of k and the representative curves.
 - [ ] Relate day types and input changes to errors, and review D's input drift detector.
 - [ ] Give E Figures 04 and 08, their sources and your own section draft.
 
-## B (@gfreya0420-del)
+## B
 
 - [ ] Cover Ridge, boosted trees, the demand anchor, tuning and both baselines.
 - [ ] Present regression validation, degradation, the later-period check and ablation.
@@ -17,14 +17,14 @@ Follow the A–E assignments and check off each item when complete. See the [ful
 - [ ] Draft the regression section and send D and E the evidence for the live-week demand forecast.
 - [ ] Help D rebuild the artifacts. Check the manifest, configuration, features and training cutoff. Run the audit and the checker against the actual ZIP, and record the scope of Linux verification.
 
-## C (@MairthSwift)
+## C
 
 - [ ] Cover the classification target, both thresholds, changes in class proportions, accuracy and balanced accuracy.
 - [ ] Present classification validation and historical results, ablation, threshold sensitivity and both intervals.
 - [ ] Independently review D's classification adaptation evidence.
 - [ ] Draft the classification section, send D and E the live-week classification evidence, and help E check formatting.
 
-## D (@TangXinxin-899) — technical integration, drift and adaptation, final submission
+## D — technical integration, drift and adaptation, final submission
 
 - [x] Design the initial approach, set up the code structure and write the initial version and core implementation.
 - [ ] Record completed contributions to the code, runs and models.
@@ -36,7 +36,7 @@ Follow the A–E assignments and check off each item when complete. See the [ful
 - [ ] Coordinate the team's live-week point and interval estimates.
 - [ ] Rebuild artifacts and check the model and ZIP with B's help. Verify that the report matches the submission files and upload them.
 
-## E (@520zhoubinbin) — report integration and original writing
+## E — report integration and original writing
 
 - [ ] Verify the timeline across all stages, including 2010–2013 training, 2014 selection, 2010–2014 frozen refitting, 2015–2024 strategy selection, the 2025–2026 check and final training through 2026-10-31.
 - [ ] Collect sections written by A, B, C and D, plus figures, tables and citations.

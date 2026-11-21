@@ -24,7 +24,7 @@ python C_classification/rebuild_candidate.py --output C_classification/output/C_
 
 ## 数据、实现和时间顺序
 
-- [小组主分支基线提交](https://github.com/TangXinxin-899/comp9417-group-project/commit/35002161bb2660f8132b6d3ba45b154bdba984ff)。从小组 checkout 运行时，直接调用 `my_package/model.py` 的公共特征。独立目录使用该提交中公共特征的等价副本。实验用课程 harness 的分日和评分，并按 `targets` 的前日 Series.mean 逐天计算标签阈值。
+- 小组主分支基线提交 `35002161bb2660f8132b6d3ba45b154bdba984ff`。从小组 checkout 运行时，直接调用 `my_package/model.py` 的公共特征。独立目录使用该提交中公共特征的等价副本。实验用课程 harness 的分日和评分，并按 `targets` 的前日 Series.mean 逐天计算标签阈值。
 - Logistic 的初始配置和 Hist 的初始配置对应小组已选版本。LightGBM 默认指预测模型超参数默认值，同时固定种子、两线程和确定性的列式训练。[LightGBM 参数](https://lightgbm.readthedocs.io/en/stable/pythonapi/lightgbm.LGBMClassifier.html)。
 - 调参先在完整特征组上研究有限的参数变化，再用最好的完整特征设置测试四个消融。每次拟合的概率用于九个阈值。分类以 2014 BalAcc 选择，平分时优先接近 0.5 的阈值，再看 Accuracy。无缩放 Logistic 的迭代上限提高，以便给它合理收敛机会。
 - 冻结版本用 2010–2014 重训，在历史期逐市场日的固定信息集预测。推理把不发生替换的日子按月分批，模型状态和输入定义与单日一致。测试覆盖分批与单日推理等价。

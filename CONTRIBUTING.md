@@ -1,12 +1,12 @@
 # 组内 GitHub 协作
 
-本仓库保持私有，仅邀请本组四位同学。已向 A（@lenovocarry）、B（@gfreya0420-del）、C（@MairthSwift）、E（@520zhoubinbin）发送 Write 权限邀请；成员接受邀请后才能访问，发送邀请不代表已经接受。不要公开仓库、转发给其他组或上传令牌。
+本仓库保持私有，仅邀请本组四位同学。已向 A、B、C、E 四位成员发送 Write 权限邀请；成员接受邀请后才能访问，发送邀请不代表已经接受。不要公开仓库、转发给其他组或上传令牌。
 
 ## 每人一次性准备
 
 接受 GitHub 邀请后：
 ```bash
-git clone https://github.com/TangXinxin-899/day-ahead-nsw-electricity-forecasting.git
+git clone <本仓库 GitHub 页面 Code 按钮中的 HTTPS 地址>
 cd day-ahead-nsw-electricity-forecasting
 ```
 按 README 获取 Moodle 数据、建立 Python 3.11 环境。已拟合 models.pkl 和结果随仓库提供，不需要每人重跑完整实验。

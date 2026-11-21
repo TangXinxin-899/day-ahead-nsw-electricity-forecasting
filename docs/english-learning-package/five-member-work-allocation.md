@@ -2,19 +2,11 @@
 
 The code, models, and experiments have already been run. The remaining work focuses on checking results, analysing evidence, writing the report, and preparing the final submission.
 
-English version of the [Chinese work plan](../五人完整分工.md). Members appear in the order D, A, B, C, E; responsibilities and GitHub accounts are unchanged.
+English version of the [Chinese work plan](../五人完整分工.md). Members appear in the order D, A, B, C, E; responsibilities are unchanged.
 
-## Members and GitHub Accounts
+## Members
 
-| Member | GitHub |
-|---|---|
-| D | [@TangXinxin-899](https://github.com/TangXinxin-899) |
-| A | [@lenovocarry](https://github.com/lenovocarry) |
-| B | [@gfreya0420-del](https://github.com/gfreya0420-del) |
-| C | [@MairthSwift](https://github.com/MairthSwift) |
-| E | [@520zhoubinbin](https://github.com/520zhoubinbin) |
-
-GitHub accounts identify collaborators. Members must supply their own real names and zIDs. Record actual contributions in the contribution log.
+The five members are referred to as A, B, C, D and E. To protect privacy, the repository does not record members' GitHub handles, real names or zIDs. Record actual contributions in the contribution log.
 
 ## 1. Working Principles and Overview
 
