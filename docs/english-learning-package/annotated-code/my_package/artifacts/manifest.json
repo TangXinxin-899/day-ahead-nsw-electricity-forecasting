@@ -1,0 +1,54 @@
+{
+  "data_sha256": "c13711002906140eaf7cc67c1ce17a49facd359cf3d1a84722aaa3ccd647752c",
+  "python": "3.11.13",
+  "numpy": "2.4.6",
+  "pandas": "3.1.0",
+  "sklearn": "1.9.1",
+  "training": {
+    "reg": {
+      "first_day": "2010-01-15",
+      "last_day": "2026-10-31",
+      "rows": 294432
+    },
+    "clf": {
+      "first_day": "2010-01-15",
+      "last_day": "2026-10-31",
+      "rows": 294432
+    }
+  },
+  "config": {
+    "selected": {
+      "reg": "tree",
+      "clf": "tree"
+    },
+    "best": {
+      "reg_linear": {
+        "param": 1000,
+        "score": 2.964433568546405
+      },
+      "reg_tree": {
+        "param": 31,
+        "score": 2.4308385119544513
+      },
+      "clf_linear": {
+        "param": 1,
+        "score": 78.78203174435667
+      },
+      "clf_tree": {
+        "param": 31,
+        "score": 81.60516891087958
+      }
+    },
+    "threshold": 0.5,
+    "seed": 9417,
+    "final_strategy": {
+      "reg": "periodic_expanding",
+      "clf": "periodic_expanding"
+    },
+    "cluster_k": 2,
+    "pca_components": 5,
+    "pca_variance": 0.9624244665482549,
+    "input_threshold": 1.339701093224106,
+    "error_threshold": 3.3680717324965723
+  }
+}
