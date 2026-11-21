@@ -1,6 +1,8 @@
-# COMP9417 Group Project: NSW Demand and Price Direction under Drift
+# Day-Ahead Forecasting of NSW Electricity Demand and Price Direction
 
-This repository holds our group's code, results and submission for the COMP9417 26T3 project (see [specs/project_spec.pdf](specs/project_spec.pdf)). For each day, the models forecast the next day's 48 half-hours of NSW electricity demand (regression) and whether the price will be above the previous day's mean (classification). The project also studies how these models degrade from 2015 to 2026, and when retraining helps.
+> This is a group assignment for **COMP9417 Machine Learning** (Term 3, 2026), completed by a team of five students. The task and marking criteria are in [specs/project_spec.pdf](specs/project_spec.pdf).
+
+This repository holds our group's code, results and model submission for the project. For each day, the models forecast the next day's 48 half-hours of NSW electricity demand (regression) and whether the price will be above the previous day's mean (classification). The project also studies how these models degrade from 2015 to 2026, and when retraining helps.
 
 ## Approach
 
@@ -65,7 +67,7 @@ python check_submission.py submission.zip
 
 ## Submission
 
-The final build is the [v2026.11.21 release](https://github.com/TangXinxin-899/comp9417-group-project/releases/tag/v2026.11.21). It contains `submission.zip` (model package), `code.zip` (code and results behind the report) and `SUBMISSION_CHECKLIST.md`. The package passes `check_submission.py` on the last 14 released days. The report PDF is submitted separately on Moodle.
+The final build is the [v2026.11.21 release](https://github.com/TangXinxin-899/day-ahead-nsw-electricity-forecasting/releases/tag/v2026.11.21). It contains `submission.zip` (model package), `code.zip` (code and results behind the report) and `SUBMISSION_CHECKLIST.md`. The package passes `check_submission.py` on the last 14 released days. The report PDF is submitted separately on Moodle.
 
 ## Team
 

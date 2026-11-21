@@ -6,8 +6,8 @@
 
 接受 GitHub 邀请后：
 ```bash
-git clone https://github.com/TangXinxin-899/comp9417-group-project.git
-cd comp9417-group-project
+git clone https://github.com/TangXinxin-899/day-ahead-nsw-electricity-forecasting.git
+cd day-ahead-nsw-electricity-forecasting
 ```
 按 README 获取 Moodle 数据、建立 Python 3.11 环境。已拟合 models.pkl 和结果随仓库提供，不需要每人重跑完整实验。
 
