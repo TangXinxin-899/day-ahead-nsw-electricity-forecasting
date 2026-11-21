@@ -22,7 +22,7 @@ git diff --stat origin/main
 Get-Content -LiteralPath (Join-Path $prepared 'upload_paths.txt')
 ```
 
-确认 origin 为 TangXinxin-899/comp9417-group-project，工作区干净。检查 main 是否已有 C_classification 或团队近期改了公共特征。
+确认 origin 为本组仓库，工作区干净。检查 main 是否已有 C_classification 或团队近期改了公共特征。
 
 ## 2. 创建分支并复制待审核文件
 
@@ -62,7 +62,7 @@ if ($LASTEXITCODE -ne 0) { throw '提交失败，先检查 Git 状态' }
 git push -u origin feature/classification-c-final
 ```
 
-推送后打开 [GitHub Pull requests](https://github.com/TangXinxin-899/comp9417-group-project/pulls)。手动选择 base=main 和 compare=feature/classification-c-final。核对 Files changed 与清单，使用下面的文字创建 PR。
+推送后打开本组仓库的 GitHub Pull requests 页面。手动选择 base=main 和 compare=feature/classification-c-final。核对 Files changed 与清单，使用下面的文字创建 PR。
 
 ## PR 标题
 
