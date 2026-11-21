@@ -2,7 +2,7 @@
 
 ## Members
 
-The five members are referred to as A, B, C, D and E. To protect privacy, the repository does not record members' GitHub handles, real names or zIDs.
+The five members are referred to as A, B, C, D and E. To protect privacy, the repository does not record members' real names or zIDs; GitHub accounts are listed in the [work allocation](five-member-work-allocation.md).
 
 Record completed work and cite the relevant files, pull requests, run logs or review records.
 

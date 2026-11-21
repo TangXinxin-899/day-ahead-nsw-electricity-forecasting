@@ -6,19 +6,19 @@ English version of the [Chinese work plan](../五人完整分工.md). Members ap
 
 ## Members
 
-The five members are referred to as A, B, C, D and E. To protect privacy, the repository does not record members' GitHub handles, real names or zIDs. Record actual contributions in the contribution log.
+The five members are referred to as A, B, C, D and E. To protect privacy, the repository does not record members' real names or zIDs; GitHub accounts are listed in the overview table below. Record actual contributions in the contribution log.
 
 ## 1. Working Principles and Overview
 
 The five members do not need to implement five separate modelling systems. Use the existing models and results as a common baseline. Check evidence against the marking criteria, develop the explanations, write the report yourselves, and ensure that the final code and report agree. Each member owns a core area and reviews another area. Everyone must understand the whole project.
 
-| Member | Main responsibilities | Support and review | Report ownership |
+| Member (GitHub) | Main responsibilities | Support and review | Report ownership |
 |---|---|---|---|
-| D | Initial approach design, code framework, and core implementation; model and experiment runs; technical review, final packaging and submission; both drift detectors, adaptation strategies, online timing, and the six-retrain budget | A reviews input/day-type evidence; B/C check timing, metrics, and strategies; B assists with artifact rebuilding and execution checks; E verifies the three-stage protocol | General Methodology; drift and adaptation; organise the team's Live-Week Forecast decision |
-| A | Data overview, target/class proportions, PCA and day types, figures, and source checks | Help D interpret input changes; deliver independently written sections to E | Introduction and Data Analysis |
-| B | Regression, residual anchor, demand degradation, ablation/importance, and both MAPE interval methods | Independently review D's demand-adaptation results; provide demand live-week evidence; assist with artifact rebuilding and execution checks | Regression methods/results and demand uncertainty |
-| C | Classification, label/probability thresholds, class proportions, Acc/BalAcc, classification ablation, and intervals | Independently review D's classification-adaptation results; provide classification live-week evidence; help E check formatting | Classification methods/results and price uncertainty |
-| E | Collect and integrate sections, organise the report, standardise terminology/format/references, check repetition, sources, and original expression, and coordinate revisions and approval | Verify the three-stage protocol; cross-check numbers and versions against A/B/C/D's evidence; refer technical decisions to the relevant owner | Integrate the full report; coordinate Discussion/Conclusion and independently organise the team's agreed conclusions |
+| D ([@TangXinxin-899](https://github.com/TangXinxin-899)) | Initial approach design, code framework, and core implementation; model and experiment runs; technical review, final packaging and submission; both drift detectors, adaptation strategies, online timing, and the six-retrain budget | A reviews input/day-type evidence; B/C check timing, metrics, and strategies; B assists with artifact rebuilding and execution checks; E verifies the three-stage protocol | General Methodology; drift and adaptation; organise the team's Live-Week Forecast decision |
+| A ([@lenovocarry](https://github.com/lenovocarry)) | Data overview, target/class proportions, PCA and day types, figures, and source checks | Help D interpret input changes; deliver independently written sections to E | Introduction and Data Analysis |
+| B ([@gfreya0420-del](https://github.com/gfreya0420-del)) | Regression, residual anchor, demand degradation, ablation/importance, and both MAPE interval methods | Independently review D's demand-adaptation results; provide demand live-week evidence; assist with artifact rebuilding and execution checks | Regression methods/results and demand uncertainty |
+| C ([@MairthSwift](https://github.com/MairthSwift)) | Classification, label/probability thresholds, class proportions, Acc/BalAcc, classification ablation, and intervals | Independently review D's classification-adaptation results; provide classification live-week evidence; help E check formatting | Classification methods/results and price uncertainty |
+| E ([@520zhoubinbin](https://github.com/520zhoubinbin)) | Collect and integrate sections, organise the report, standardise terminology/format/references, check repetition, sources, and original expression, and coordinate revisions and approval | Verify the three-stage protocol; cross-check numbers and versions against A/B/C/D's evidence; refer technical decisions to the relevant owner | Integrate the full report; coordinate Discussion/Conclusion and independently organise the team's agreed conclusions |
 
 Each member supplies their own writing and evidence. E integrates it; the relevant technical owner verifies conclusions. Record contributions according to work actually completed.
 
