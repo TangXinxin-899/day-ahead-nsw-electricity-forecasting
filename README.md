@@ -71,13 +71,13 @@ The final build is the [v2026.11.21 release](../../releases/tag/v2026.11.21). It
 
 ## Team
 
-| Member | Role |
-|---|---|
-| A | Data analysis and day types |
-| B | Regression and demand evidence |
-| C | Classification |
-| D | Technical integration, drift and adaptation, final submission |
-| E | Report integration |
+| Member | GitHub | Role |
+|---|---|---|
+| A | [@lenovocarry](https://github.com/lenovocarry) | Data analysis and day types |
+| B | [@gfreya0420-del](https://github.com/gfreya0420-del) | Regression and demand evidence |
+| C | [@MairthSwift](https://github.com/MairthSwift) | Classification |
+| D | [@TangXinxin-899](https://github.com/TangXinxin-899) | Technical integration, drift and adaptation, final submission |
+| E | [@520zhoubinbin](https://github.com/520zhoubinbin) | Report integration |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for how we work: branches and pull requests, review, and AI tool use. The full work allocation is in [docs/五人完整分工.md](docs/五人完整分工.md), with an English version in [docs/english-learning-package/five-member-work-allocation.md](docs/english-learning-package/five-member-work-allocation.md).
 
